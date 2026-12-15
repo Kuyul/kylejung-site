@@ -46,7 +46,26 @@ I led development of a platform that collects signals from public sources, clean
 
 **Signals, accounts and boxes.** Users work from a signal view and an account view. A box groups related signals, meeting notes and follow-ups, and the division decides on the box as a whole.
 
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-sales-intelligence-platform/shot-1-signal-list.webp"><img src="/work/ai-sales-intelligence-platform/shot-1-signal-list.webp" alt="Design mockup of the signal list: a search box and filters for stage, funnel, source, score and region above a grid of six signal cards. Each card shows a type tag, a title, the publishing body and date, a one-line summary, a score, a funnel stage, a count of candidate accounts and a recommended action. Sample data, labels in Korean, several areas covered with gray rectangles." width="838" height="1000" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Design mockup of the signal list from the design phase, with sample data. A logo, avatars, one card title and a design annotation are masked. Open the image for full size.</figcaption>
+</figure>
+
 **Next best action.** Generation follows a fixed order: split the signal text into keywords and context, look up related public data and internal data, assemble the evidence, then derive the action. Related data and actions are produced when a user asks, not precomputed for every signal.
+
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-sales-intelligence-platform/shot-2-signal-detail.webp"><img src="/work/ai-sales-intelligence-platform/shot-2-signal-detail.webp" alt="Design mockup of the signal detail page: a header with score 72 out of 100, funnel stage and confidence, then tabs. The overview shows a summary, key points, related keywords and technologies, a scorecard with five criteria scored out of 20, the funnel stage, account context counts, an evidence list with sources and dates, risks to check, and two next best action cards with action type, timing and confidence. Sample data, labels in Korean, five areas covered with gray rectangles." width="915" height="1024" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Design mockup of the signal detail page, with sample data: scorecard, evidence and the next best actions for one signal. Account names, contact names and the action text are masked. Open the image for full size.</figcaption>
+</figure>
+
+<figure>
+  <a href="/work/ai-sales-intelligence-platform/shot-3-action-dialog.webp"><img src="/work/ai-sales-intelligence-platform/shot-3-action-dialog.webp" alt="Design mockup of a dialog for creating a next best action. It asks which kind of action to create and offers sample types: visit, quote proposal, demo or seminar, other. A last option lets the user type their own idea, and the system reads external and internal data to propose an evidence-based action. Labels in Korean." width="598" height="776" loading="lazy" decoding="async" /></a>
+  <figcaption>Design mockup of the dialog for requesting an action on demand. Nothing is masked.</figcaption>
+</figure>
 
 **Feedback.** Users rate signals and actions with a reason code and a comment. Prompt changes are versioned and can be rolled back.
 

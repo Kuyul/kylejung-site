@@ -85,6 +85,13 @@ The work was done with a delivery partner. I led development on our side.
 - **30 May.** Development of the review service is complete.
 - **18 June.** A fifth document scores 96.5%, and the target is recorded as met.
 
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/air-gapped-contract-review/shot-1-accuracy-path.webp"><img src="/work/air-gapped-contract-review/shot-1-accuracy-path.webp" alt="Chart from the completion report with four circles labeled Step 1 to Step 4: 66 percent with vector search only, 80 percent with hybrid search and chain-of-thought prompting, 93 percent after widening question scope and tuning few-shot examples, 98 percent after removing entries that were not answers from the answer set. Labels are in Korean." width="1600" height="579" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>The accuracy path on the first evaluation document, cropped from the completion report. The report groups the 76% step into the second circle. Labels are in Korean.</figcaption>
+</figure>
+
 ### How each round worked
 
 Each of the 205 checklist items got its own metadata, generated with an LLM from existing checklists: a query for similarity search, keyword dictionaries of one, two and three-word terms, an English translation of the question, context for the model, example answers for the prompt, a synonym list and an evaluation set.
@@ -100,6 +107,13 @@ Client reviewers checked results in rounds: a first review by several people, th
 The proof-of-concept pipeline retrieved passages by embedding similarity only, and at the first review it found 66% of the answer set.
 
 We replaced the single retriever with five that run side by side for every item: a keyword search over the per-item term dictionaries, BM25, TF-IDF, a combined BM25 and TF-IDF score, and the original vector search. Each returns its top 20 passages. The results are merged, ranked by score and deduplicated. The cost is volume: far more candidate passages reach the LLM, which is what made the precision problem below.
+
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/air-gapped-contract-review/shot-2-hybrid-search.webp"><img src="/work/air-gapped-contract-review/shot-2-hybrid-search.webp" alt="Flow diagram from the completion report: keyword dictionaries and a query feed four keyword retrievers (keyword search, BM25, TF-IDF, BM25 plus TF-IDF) and a vector similarity search over a vector database, each returning its top 20. The results go through fusion and deduplication, then referenced passages are added, giving the final set of chunks. Labels are partly in Korean." width="1190" height="800" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>The hybrid search stage, cropped from the completion report: five retrievers, top 20 each, fusion with deduplication, then the referenced passages are added.</figcaption>
+</figure>
 
 ### Clauses that point to other clauses
 
@@ -121,11 +135,32 @@ The answer set came from earlier human reviews, and it contained entries that we
 
 The larger error ran the other way. The pipeline kept returning passages that were not in the answer set and that reviewers, on reading them, accepted. Over three review rounds the answer set for the first document grew from 160 passages to 205, then 222, then 282. The 122 added passages were all found by the pipeline first. The cost was reviewer time: three rounds of people reading candidate passages.
 
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/air-gapped-contract-review/shot-4-answer-set.webp"><img src="/work/air-gapped-contract-review/shot-4-answer-set.webp" alt="Four arrows from the completion report showing the answer set for the first document: 160 answers in the original checklist, 205 after the first review, 222 after the second, 282 after the third. Labels are in Korean." width="1520" height="540" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Growth of the answer set over three review rounds, cropped from the completion report.</figcaption>
+</figure>
+
 ### Too many candidates for a person to read
 
 Five retrievers produce a lot of candidates. In the report's filter table, hybrid search returned 14,313 passages with every answer among them, at a precision of 0.021. No reviewer reads that.
 
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/air-gapped-contract-review/shot-5-filter-table.webp"><img src="/work/air-gapped-contract-review/shot-5-filter-table.webp" alt="Table from the completion report with four retrieval configurations and their sample count, recall, precision and F1: hybrid 14313, 1.000, 0.021, 0.041; hybrid plus first filter 733, 0.980, 0.495, 0.660; plus rerank 312, 0.823, 0.645, 0.690; plus rerank and second filter 729, 0.976, 0.498, 0.610." width="1425" height="372" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>The filter table from the completion report, cropped to the columns discussed here. The last row is the configuration we kept.</figcaption>
+</figure>
+
 The first LLM pass, a yes or no on relevance, cut the set to 733 passages at 0.980 recall and 0.495 precision. We then tried a stricter filter that also required a top-two rerank position. It reached 0.645 precision with 312 passages, but recall fell to 0.823, so we did not use it. The configuration we kept returns 729 passages at 0.976 recall and 0.498 precision. The price of making the output readable was a little over two points of recall.
+
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/air-gapped-contract-review/shot-3-llm-stages.webp"><img src="/work/air-gapped-contract-review/shot-3-llm-stages.webp" alt="Flow diagram from the completion report: the final chunks go to a first LLM step that decides whether a chunk is relevant. Relevant chunks continue to answer extraction, Korean translation, relevance scoring and reranking, then a filter, and a last LLM step writes a one-line answer per question. Chunks judged not relevant are dropped. Labels are partly in Korean." width="1110" height="810" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>The LLM stages after retrieval in the main project, cropped from the completion report. The first step is the yes or no relevance filter.</figcaption>
+</figure>
 
 ### Reviewers did not agree on what counts
 

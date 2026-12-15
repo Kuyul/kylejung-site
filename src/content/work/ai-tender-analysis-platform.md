@@ -51,9 +51,23 @@ I led development of an AI tender analysis platform that covers that chain from 
 - *Equipment.* Split the specification by item number, extract the technical specification for each item, and compare it to the specifications of the client's own equipment. A separate workflow extracts specifications from the client's own product documents and reuses the same extraction activity, so both sides of the comparison are produced the same way.
 - *Cost sheets.* Build the cost sheet for a bid from the matched products, with purchase history alongside.
 
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-tender-analysis-platform/shot-2-spec-analysis.webp"><img src="/work/ai-tender-analysis-platform/shot-2-spec-analysis.webp" alt="Screen design of the specification analysis tab for a tender. Summary cards show the tender budget, a list-price total and a requirement match rate of 80 percent. On the left, each requirement in the specification is listed with candidate products and a match percentage per product. On the right, the individual requirements are listed with a check or a cross. Sample data, labels in Korean, three areas covered with gray rectangles." width="1560" height="880" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Screen design for the equipment specification analysis: candidate products per requirement with a match rate. Sample data from the design file. The tender title, one product row and the product description column are masked. Open the image for full size.</figcaption>
+</figure>
+
 **ERP sync.** Product, cost and list-price tables are refreshed from the client's ERP data by an automated job.
 
 **Application.** An API and a web app give users tender search, specification analysis, bid scenarios, cost sheets and a dashboard. Sign-in goes through SAML single sign-on with the client's identity provider.
+
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-tender-analysis-platform/shot-3-bid-scenarios.webp"><img src="/work/ai-tender-analysis-platform/shot-3-bid-scenarios.webp" alt="Screen design of the bid scenario tab: four scenario cards, each a table with list price, discount rate, supply price, cost, margin and margin rate per row and a total, with a bid rate below. The third scenario is active and shows an approval step with buttons. Sample data, labels in Korean, the first column of each table and the tender title covered with gray rectangles." width="1560" height="1000" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Screen design for bid scenarios with an approval step. Sample data from the design file. The tender title and the row labels are masked. Open the image for full size.</figcaption>
+</figure>
 
 **Releases.** There are separate UAT and production environments, each with its own registry. Every build is pushed under a version tag as well as a moving tag, so rolling back is a matter of pointing the moving tag at the previous version.
 
@@ -92,6 +106,13 @@ This took most of the build phase. The weekly reports show the matching algorith
 Dashboard requirements came in during the last sprint and were larger than planned. In April we agreed with the client that the core system did not depend on the dashboard, and that it would ship as a patch within three weeks of go-live.
 
 Two things moved that date. First, issues from acceptance testing took priority, and the date moved to 30 June. Second, the dashboard computes statistics over a large body of tender and contract data on request, with many filters, and it needed tight query optimization to be usable. That was more work than estimated. We split it into two releases: the tender tab on 30 June and the project tab on 7 July. On the code side, the dashboard queries share one filter function, so a filter does not mean one thing on one chart and another thing on the next.
+
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-tender-analysis-platform/shot-1-dashboard.webp"><img src="/work/ai-tender-analysis-platform/shot-1-dashboard.webp" alt="Screen design of the tender tab of the dashboard: five summary cards for tender count, own bids, own contracts and contract amounts, a stacked bar chart of tenders per month, a donut chart of reagent versus equipment share, a top 10 list of equipment items by contract quantity, a monthly bar chart of own contract amount, a line chart of own-product share per month, and a top 10 vendor list that is covered with a gray rectangle. Sample data, labels in Korean." width="1552" height="905" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Screen design for the tender tab of the dashboard. Sample data from the design file. The vendor ranking is masked. Open the image for full size.</figcaption>
+</figure>
 
 The cost was a dashboard that arrived five weeks after go-live. Go-live itself did not move.
 
