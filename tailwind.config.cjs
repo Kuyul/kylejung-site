@@ -1,14 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 
-// Radii shared by both themes: soft tiles, pill buttons and badges.
+// Radii shared by both themes: small, squared-off corners. No pills.
 const shape = {
-	"--rounded-box": "1rem",
-	"--rounded-btn": "9999px",
-	"--rounded-badge": "9999px",
+	"--rounded-box": "0.5rem",
+	"--rounded-btn": "0.375rem",
+	"--rounded-badge": "0.375rem",
 	"--animation-btn": "0.2s",
 	"--btn-focus-scale": "0.98",
 	"--border-btn": "1px",
-	"--tab-radius": "0.75rem",
+	"--tab-radius": "0.375rem",
 };
 
 module.exports = {
@@ -17,70 +17,66 @@ module.exports = {
 		extend: {
 			fontFamily: {
 				// Both families are self-hosted through @fontsource (imported in src/styles/global.css).
-				sans: ['"Nunito Sans Variable"', '"Nunito Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
+				sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
 				display: ['"Fraunces Variable"', 'Fraunces', 'Georgia', '"Times New Roman"', 'serif'],
-			},
-			boxShadow: {
-				// Brown-tinted shadows. The color comes from --cafe-shadow in global.css.
-				warm: '0 1px 2px rgb(var(--cafe-shadow) / 0.06), 0 6px 16px -8px rgb(var(--cafe-shadow) / 0.16)',
-				'warm-lg': '0 2px 4px rgb(var(--cafe-shadow) / 0.07), 0 16px 32px -12px rgb(var(--cafe-shadow) / 0.26)',
 			},
 		},
 	},
 	plugins: [require("@tailwindcss/typography"),require("daisyui")],
 	daisyui: {
-		// Two custom themes with a warm cafe mood: "cafe" (light) and "cafe-night"
-		// (dark). The names are also set in src/config.ts.
+		// Two custom themes with a corporate cafe mood: "cafe" (light) and
+		// "cafe-night" (dark). Cool neutrals, a slate-teal primary, and coffee
+		// brown as a quiet accent. The names are also set in src/config.ts.
 		themes: [
 			{
 				cafe: {
 					"color-scheme": "light",
-					"base-100": "#FAF4EA", // warm cream
-					"base-200": "#F3E9D8",
-					"base-300": "#E6D7BE",
-					"base-content": "#33241B", // espresso
-					primary: "#9A4F16", // roasted caramel
-					"primary-content": "#FFF8EC",
-					secondary: "#667355", // sage, darkened a little so cream badge text passes AA
-					"secondary-content": "#FFF8EC",
-					accent: "#B5533C", // terracotta
-					"accent-content": "#FFF8EC",
-					neutral: "#4A372B",
-					"neutral-content": "#FFF8EC",
-					info: "#3B6E8F",
-					"info-content": "#FFF8EC",
-					success: "#4F7340",
-					"success-content": "#FFF8EC",
-					warning: "#E0A030",
-					"warning-content": "#33241B",
-					error: "#A93A2B",
-					"error-content": "#FFF8EC",
+					"base-100": "#FAFAF7",
+					"base-200": "#F1F1EC",
+					"base-300": "#DFDED6",
+					"base-content": "#1F2326", // charcoal
+					primary: "#24465A", // deep slate-teal: links, buttons, active nav
+					"primary-content": "#FFFFFF",
+					secondary: "#51606B", // slate
+					"secondary-content": "#FFFFFF",
+					accent: "#8A5A3B", // coffee: cup icon, wordmark line, figures, metric badges
+					"accent-content": "#FFFFFF",
+					neutral: "#2B3035",
+					"neutral-content": "#FAFAF7",
+					info: "#2F6382",
+					"info-content": "#FFFFFF",
+					success: "#3F6B52",
+					"success-content": "#FFFFFF",
+					warning: "#C99A3C",
+					"warning-content": "#1F2326",
+					error: "#A2423A",
+					"error-content": "#FFFFFF",
 					...shape,
 				},
 			},
 			{
 				"cafe-night": {
 					"color-scheme": "dark",
-					"base-100": "#1E1612", // dark roast
-					"base-200": "#271C17",
-					"base-300": "#35271F",
-					"base-content": "#F1E6D6", // warm cream
-					primary: "#E0A96D", // caramel
-					"primary-content": "#1E1612",
-					secondary: "#A3B18A",
-					"secondary-content": "#1E1612",
-					accent: "#E07A5F",
-					"accent-content": "#1E1612",
-					neutral: "#3F2E25",
-					"neutral-content": "#F1E6D6",
-					info: "#8FB8D0",
-					"info-content": "#1E1612",
-					success: "#A3B18A",
-					"success-content": "#1E1612",
-					warning: "#E9B44C",
-					"warning-content": "#1E1612",
-					error: "#E5735C",
-					"error-content": "#1E1612",
+					"base-100": "#15181B",
+					"base-200": "#1C2024",
+					"base-300": "#2B3036",
+					"base-content": "#ECEAE4",
+					primary: "#8FB7CC",
+					"primary-content": "#15181B",
+					secondary: "#9AA7B1",
+					"secondary-content": "#15181B",
+					accent: "#C9A27E",
+					"accent-content": "#15181B",
+					neutral: "#2B3036",
+					"neutral-content": "#ECEAE4",
+					info: "#86AFC9",
+					"info-content": "#15181B",
+					success: "#8DB59A",
+					"success-content": "#15181B",
+					warning: "#D9B15E",
+					"warning-content": "#15181B",
+					error: "#E08A7E",
+					"error-content": "#15181B",
 					...shape,
 				},
 			},

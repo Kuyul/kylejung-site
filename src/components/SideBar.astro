@@ -11,8 +11,8 @@ const { sideBarActiveItemID } = Astro.props;
   <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col border-r border-base-300">
     <div class="w-fit mx-auto mt-6 mb-5">
       <a href="/" class="block">
-        <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
-          <div class="w-[7.5rem] rounded-full shadow-warm">
+        <div class="avatar transition ease-in-out block m-auto">
+          <div class="w-[7.5rem] rounded-full border border-base-300">
             <!-- The picture path is PROFILE_IMAGE in src/config.ts. -->
             <img class="mask mask-circle" width="300" height="300" src={PROFILE_IMAGE} alt={AUTHOR} />
           </div>
@@ -20,7 +20,7 @@ const { sideBarActiveItemID } = Astro.props;
         <!-- Wordmark: the name, with the site's domain under it. -->
         <div class="mt-4 text-center">
           <div class="flex items-center justify-center gap-2">
-            <CoffeeCup class="text-primary shrink-0" size={26} />
+            <CoffeeCup class="text-accent shrink-0" size={26} />
             <span class="font-display text-2xl font-semibold leading-tight">{AUTHOR}</span>
           </div>
           <div class="cafe-wordmark__domain mt-1">kyle.cafe</div>

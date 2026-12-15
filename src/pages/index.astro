@@ -55,7 +55,7 @@ const figures = [
           <a href={`/work/${figure.slug}/`} class="menu-board__row">
             <span>{figure.label}</span>
             <span class="menu-board__leader" aria-hidden="true" />
-            <span class="cafe-figure text-2xl text-primary whitespace-nowrap">{figure.value}</span>
+            <span class="cafe-figure text-2xl text-accent whitespace-nowrap">{figure.value}</span>
           </a>
         ))}
       </div>
@@ -74,7 +74,7 @@ const figures = [
           desc={entry.data.summary}
           url={`/work/${entry.slug}/`}
           badge={entry.data.metric && [entry.data.metric, entry.data.metricLabel].filter(Boolean).join(" ")}
-          badgeClass="badge-primary"
+          badgeClass="badge-accent"
           draft={entry.data.draft}
         />
       </>

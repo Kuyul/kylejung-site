@@ -16,13 +16,13 @@ const {
 } = Astro.props;
 ---
 
-<div class="cafe-card my-4 hover:shadow-warm-lg transition ease-in-out hover:scale-[101%]">
+<div class="cafe-card cafe-card--link my-4">
   <a href={url} target={target} class="block">
     <div class="hero-content max-w-none flex-col md:flex-row">
       {
         metric && (
           <div class="cafe-inset w-full md:w-[13rem] shrink-0 px-4 py-5 md:text-center">
-            <div class="cafe-figure text-3xl text-primary whitespace-nowrap">{metric}</div>
+            <div class="cafe-figure text-3xl text-accent whitespace-nowrap">{metric}</div>
             {metricLabel && <div class="text-sm opacity-80 mt-1">{metricLabel}</div>}
           </div>
         )
