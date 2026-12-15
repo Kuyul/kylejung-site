@@ -1,20 +1,29 @@
 ---
 import SideBarFooter from "./SideBarFooter.astro";
 import SideBarMenu from "./SideBarMenu.astro";
+import CoffeeCup from "./CoffeeCup.astro";
 import { AUTHOR, PROFILE_IMAGE } from "../config";
 const { sideBarActiveItemID } = Astro.props;
 ---
 
 <div class="drawer-side z-40">
   <label for="my-drawer" class="drawer-overlay"></label>
-  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
-    <div class="w-fit mx-auto mt-5 mb-6">
-      <a href="/">
+  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col border-r border-base-300">
+    <div class="w-fit mx-auto mt-6 mb-5">
+      <a href="/" class="block">
         <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
-          <div class="w-[8.5rem]">
+          <div class="w-[7.5rem] rounded-full shadow-warm">
             <!-- The picture path is PROFILE_IMAGE in src/config.ts. -->
             <img class="mask mask-circle" width="300" height="300" src={PROFILE_IMAGE} alt={AUTHOR} />
           </div>
+        </div>
+        <!-- Wordmark: the name, with the site's domain under it. -->
+        <div class="mt-4 text-center">
+          <div class="flex items-center justify-center gap-2">
+            <CoffeeCup class="text-primary shrink-0" size={26} />
+            <span class="font-display text-2xl font-semibold leading-tight">{AUTHOR}</span>
+          </div>
+          <div class="cafe-wordmark__domain mt-1">kyle.cafe</div>
         </div>
       </a>
     </div>

@@ -22,5 +22,5 @@ export const GENERATE_SLUG_FROM_TITLE = false;
 export const TRANSITION_API = true;
 
 // daisyUI theme names, defined in tailwind.config.cjs.
-export const LIGHT_THEME = 'corporate';
-export const DARK_THEME = 'business';
+export const LIGHT_THEME = 'cafe';
+export const DARK_THEME = 'cafe-night';

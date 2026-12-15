@@ -24,7 +24,7 @@ const { page } = Astro.props;
 
   {
     page.data.length === 0 ? (
-      <div class="bg-base-200 border-l-4 border-primary w-full p-4 min-w-full">
+      <div class="cafe-card w-full p-5 min-w-full">
         <p>First posts are on the way.</p>
       </div>
     ) : (
@@ -40,7 +40,6 @@ const { page } = Astro.props;
               tagBase="/writing/tag"
               draft={post.data.draft}
             />
-            <div class="divider my-0" />
           </>
         ))}
       </ul>

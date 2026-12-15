@@ -67,8 +67,10 @@ The consulting offer (AWS Access & Exposure Audit) is written but switched off.
 
 ## Theme
 
-Two daisyUI themes, set in `tailwind.config.cjs` and named in `src/config.ts`: `corporate` (light) and
-`business` (dark). The primary color is deep cobalt `#1f3fd6` in the light theme and a lighter tint
-of it, `#7f96ff`, in the dark theme so that links and figures stay readable. The site follows the
+Two daisyUI themes, set in `tailwind.config.cjs` and named in `src/config.ts`: `cafe` (light) and
+`cafe-night` (dark), a warm cafe palette: cream and espresso with a roasted caramel primary
+(`#9A4F16` in the light theme, `#E0A96D` in the dark theme so that links and figures stay readable).
+Headings use Fraunces and body text uses Nunito Sans, both self-hosted through `@fontsource`. The
+shared card, menu-board and coffee-cup styles are in `src/styles/global.css`. The site follows the
 visitor's system setting until they use the light/dark button (bottom of the sidebar, or the top bar
 on small screens); the choice is stored in the browser's localStorage.

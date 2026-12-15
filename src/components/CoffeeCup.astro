@@ -1,0 +1,14 @@
+---
+// A small line drawing of a coffee cup with steam. The stroke follows the text
+// color. The steam animation is in src/styles/global.css and stops for visitors
+// who ask for reduced motion.
+const { class: className = '', size = 24 } = Astro.props;
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class={className} aria-hidden="true">
+  <path class="cafe-cup__steam" d="M8.2 7.2c-.9-1 .9-2 0-3.2"></path>
+  <path class="cafe-cup__steam cafe-cup__steam--late" d="M12.2 7.2c-.9-1 .9-2 0-3.2"></path>
+  <path d="M4.5 10.2h11.4v3.6a5 5 0 0 1-5 5H9.5a5 5 0 0 1-5-5z"></path>
+  <path d="M15.9 11.4h1.3a2.4 2.4 0 0 1 0 4.8h-1.9"></path>
+  <path d="M4 21.4h12.4"></path>
+</svg>

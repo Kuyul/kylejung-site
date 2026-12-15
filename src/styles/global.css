@@ -1,3 +1,165 @@
+/* Fonts: self-hosted through @fontsource, no third-party requests. */
+@import "@fontsource-variable/fraunces/soft.css";
+@import "@fontsource-variable/nunito-sans/wght.css";
+
+/* ---------- Warm cafe theme: shared details ----------
+   Colors come from the two daisyUI themes in tailwind.config.cjs
+   (--b1/--b2/--b3 = base, --bc = base content, --p = primary). */
+
+:root {
+    --cafe-shadow: 74 55 43; /* espresso brown, used by shadow-warm */
+    --cafe-display: "Fraunces Variable", Fraunces, Georgia, "Times New Roman", serif;
+}
+
+[data-theme="cafe-night"] {
+    --cafe-shadow: 8 4 2;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --cafe-shadow: 8 4 2;
+    }
+}
+
+body {
+    font-family: "Nunito Sans Variable", "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+main p,
+main li,
+main dd {
+    line-height: 1.7;
+}
+
+/* Headings, the wordmark and figures use the soft serif. */
+h1,
+h2,
+h3,
+.font-display,
+.prose :where(h1, h2, h3, h4) {
+    font-family: var(--cafe-display);
+    font-variation-settings: "SOFT" 100;
+    letter-spacing: -0.012em;
+}
+
+:is(h1, h2, h3).font-bold,
+:is(h1, h2, h3) .font-bold,
+.prose :where(h1, h2, h3, h4) {
+    font-weight: 600;
+}
+
+.cafe-figure {
+    font-family: var(--cafe-display);
+    font-variation-settings: "SOFT" 100;
+    font-weight: 600;
+    font-variant-numeric: lining-nums;
+    letter-spacing: -0.01em;
+}
+
+::selection {
+    background-color: oklch(var(--p) / 0.25);
+}
+
+:focus-visible {
+    outline: 2px solid oklch(var(--p));
+    outline-offset: 2px;
+}
+
+/* Page surface: a soft lamp-light glow in the top corner. Pure CSS, no images. */
+.cafe-paper {
+    background-image: radial-gradient(60rem 28rem at 85% -8rem, oklch(var(--b2) / 0.9), transparent 70%);
+    background-repeat: no-repeat;
+}
+
+/* Cards and tiles: base-200 surface, thin base-300 border, warm shadow. */
+.cafe-card {
+    background-color: oklch(var(--b2));
+    border: 1px solid oklch(var(--b3));
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgb(var(--cafe-shadow) / 0.05), 0 6px 16px -10px rgb(var(--cafe-shadow) / 0.14);
+}
+
+/* A tile that sits inside a card. */
+.cafe-inset {
+    background-color: oklch(var(--b1));
+    border: 1px solid oklch(var(--b3));
+    border-radius: 0.75rem;
+}
+
+/* Sidebar wordmark */
+.cafe-wordmark__domain {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: oklch(var(--p));
+}
+
+/* Home figures, set like a menu board: label, dotted leader, figure. */
+.menu-board__row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 0.5rem;
+    border-radius: 0.6rem;
+    transition: background-color 0.15s ease;
+}
+
+.menu-board__row:hover {
+    background-color: oklch(var(--b3) / 0.55);
+}
+
+.menu-board__leader {
+    flex: 1 1 0.75rem;
+    min-width: 0.75rem;
+    border-bottom: 2px dotted oklch(var(--bc) / 0.35);
+}
+
+/* Narrow screens: keep label, leader and figure on one line. */
+@media (max-width: 420px) {
+    .menu-board__row {
+        gap: 0.4rem;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        font-size: 0.9375rem;
+    }
+
+    .menu-board__row .cafe-figure {
+        font-size: 1.25rem;
+    }
+}
+
+/* Coffee cup icon: the steam drifts slowly. */
+.cafe-cup__steam {
+    animation: cafe-steam 4.5s ease-in-out infinite;
+}
+
+.cafe-cup__steam--late {
+    animation-delay: 1.4s;
+}
+
+@keyframes cafe-steam {
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(1px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-1px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cafe-cup__steam {
+        animation: none;
+    }
+}
+
 .time-line-container>div:last-child .education__time>.education__line {
     display: none;
 }

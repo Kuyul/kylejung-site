@@ -13,12 +13,17 @@ export interface Props {
 
 const { title, description, image, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Browser chrome color for each theme: base-100 of "cafe" and "cafe-night".
+const THEME_COLORS = { [LIGHT_THEME]: '#FAF4EA', [DARK_THEME]: '#1E1612' };
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLORS[LIGHT_THEME]} />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS[DARK_THEME]} />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
@@ -44,7 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <!-- Theme: follows the visitor's system setting until they use the toggle.
      The choice is kept in localStorage on their device. -->
-<script is:inline define:vars={{ LIGHT_THEME, DARK_THEME }}>
+<script is:inline define:vars={{ LIGHT_THEME, DARK_THEME, THEME_COLORS }}>
 	(function () {
 		var root = document.documentElement;
 		function stored() {
@@ -54,10 +59,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 				return null;
 			}
 		}
+		// A stored choice overrides the system setting, so both theme-color tags take its color.
+		function paint(theme) {
+			var tags = document.querySelectorAll('meta[name="theme-color"]');
+			for (var i = 0; i < tags.length; i++) {
+				tags[i].setAttribute('content', THEME_COLORS[theme]);
+			}
+		}
 		function apply() {
 			var theme = stored();
 			if (theme === LIGHT_THEME || theme === DARK_THEME) {
 				document.documentElement.setAttribute('data-theme', theme);
+				paint(theme);
 			}
 		}
 		apply();
@@ -73,6 +86,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 			}
 			var next = current === DARK_THEME ? LIGHT_THEME : DARK_THEME;
 			document.documentElement.setAttribute('data-theme', next);
+			paint(next);
 			try {
 				localStorage.setItem('theme', next);
 			} catch (e) {}

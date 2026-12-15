@@ -21,7 +21,6 @@ const work = await getWork();
   {
     work.map((entry, i) => (
       <>
-        {i > 0 && <div class="divider my-0" />}
         <HorizontalCard
           title={entry.data.title}
           desc={entry.data.summary}
