@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../config";
+
+// Both values come from src/config.ts. Only the non-empty ones are shown.
+const hasContact = CONTACT_EMAIL !== "" || LINKEDIN_URL !== "";
+---
+
+<BaseLayout title="Contact" description="How to reach Kyle Jung." sideBarActiveItemID="contact">
+  <div class="mb-5">
+    <h1 class="text-3xl w-full font-bold">Contact</h1>
+  </div>
+
+  <p class="text-lg mb-6">
+    I take contract roles in Australia and New Zealand, and I consult on AI delivery and AWS security.
+  </p>
+
+  {
+    hasContact ? (
+      <ul class="grid gap-3 text-lg">
+        {CONTACT_EMAIL !== "" && (
+          <li>
+            <span class="font-bold mr-2">Email</span>
+            <a class="link link-primary" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+          </li>
+        )}
+        {LINKEDIN_URL !== "" && (
+          <li>
+            <span class="font-bold mr-2">LinkedIn</span>
+            <a class="link link-primary" href={LINKEDIN_URL} rel="me noopener">
+              Profile
+            </a>
+          </li>
+        )}
+      </ul>
+    ) : (
+      <div class="bg-base-200 border-l-4 border-primary w-full p-4 min-w-full">
+        <p>Contact details coming soon.</p>
+      </div>
+    )
+  }
+</BaseLayout>

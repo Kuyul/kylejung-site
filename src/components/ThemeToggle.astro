@@ -1,0 +1,12 @@
+---
+// Switches between the light and dark theme. The click is handled by the
+// script in BaseHead.astro.
+const { class: className = '' } = Astro.props;
+---
+
+<button type="button" data-theme-toggle class={className} aria-label="Switch between light and dark theme" title="Light / dark">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path>
+  </svg>
+</button>

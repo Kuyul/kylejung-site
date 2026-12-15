@@ -1,0 +1,15 @@
+---
+import { AUTHOR } from "../config";
+const today = new Date();
+---
+
+<footer class="footer footer-center block mb-5 pt-10 px-6">
+  <div>
+  <p class="pb-2">
+    &copy; {today.getFullYear()} {AUTHOR}
+    <span class="opacity-50 mx-1" aria-hidden="true">/</span>
+    <a href="/rss.xml" class="link link-hover">RSS</a>
+  </p>
+  <p class="opacity-75 text-sm">Built with the Astrofy template.</p>
+  </div>
+</footer>

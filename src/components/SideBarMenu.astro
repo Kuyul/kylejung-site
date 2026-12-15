@@ -1,0 +1,31 @@
+---
+const { sideBarActiveItemID } = Astro.props;
+const activeClass = "bg-base-300"; // For primary color replace with `active` class
+
+const items = [
+  { id: "home", label: "Home", href: "/" },
+  { id: "work", label: "Work", href: "/work/" },
+  // Consulting offer. Turned off for now: see "Turning on consulting" in README.md.
+  // { id: "services", label: "Services", href: "/services/" },
+  { id: "writing", label: "Writing", href: "/writing/" },
+  { id: "cv", label: "CV", href: "/cv/" },
+  { id: "contact", label: "Contact", href: "/contact/" },
+];
+---
+
+<ul class="menu grow shrink menu-md overflow-y-auto">
+  {
+    items.map((item) => (
+      <li>
+        <a
+          class:list={["py-3 text-base", item.id === sideBarActiveItemID && activeClass]}
+          id={item.id}
+          href={item.href}
+          aria-current={item.id === sideBarActiveItemID ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

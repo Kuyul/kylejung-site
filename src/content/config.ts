@@ -1,0 +1,42 @@
+import { z, defineCollection } from "astro:content";
+
+// Case studies: src/content/work/*.md
+const workSchema = z.object({
+    title: z.string(),
+    // One line that states the result.
+    summary: z.string(),
+    role: z.string(),
+    // Only set when the dates are known.
+    period: z.string().optional(),
+    stack: z.array(z.string()).default([]),
+    // Headline figure shown on cards and at the top of the case study, and
+    // what it measures. Use a figure that is stated in the case study text.
+    metric: z.string().optional(),
+    metricLabel: z.string().optional(),
+    order: z.number(),
+    draft: z.boolean().default(false),
+});
+
+// Posts: src/content/writing/*.{md,mdx}
+const writingSchema = z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    badge: z.string().optional(),
+    tags: z.array(z.string()).refine(items => new Set(items).size === items.length, {
+        message: 'tags must be unique',
+    }).optional(),
+    draft: z.boolean().default(false),
+});
+
+export type WorkSchema = z.infer<typeof workSchema>;
+export type WritingSchema = z.infer<typeof writingSchema>;
+
+const workCollection = defineCollection({ type: 'content', schema: workSchema });
+const writingCollection = defineCollection({ type: 'content', schema: writingSchema });
+
+export const collections = {
+    'work': workCollection,
+    'writing': writingCollection,
+}

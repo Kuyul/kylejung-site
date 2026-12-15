@@ -1,0 +1,60 @@
+---
+// The template's horizontal card. In place of a picture it can show a headline
+// figure (metric + metricLabel) in the slot the picture used to take.
+const {
+  title,
+  desc,
+  url,
+  badge,
+  badgeClass = "badge-secondary",
+  draft = false,
+  metric,
+  metricLabel,
+  tags,
+  tagBase,
+  target = "_self",
+} = Astro.props;
+---
+
+<div class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]">
+  <a href={url} target={target} class="block">
+    <div class="hero-content max-w-none flex-col md:flex-row">
+      {
+        metric && (
+          <div class="w-full md:w-[13rem] shrink-0 rounded-lg bg-base-200 px-4 py-5 md:text-center">
+            <div class="text-3xl font-bold text-primary whitespace-nowrap">{metric}</div>
+            {metricLabel && <div class="text-sm opacity-75 mt-1">{metricLabel}</div>}
+          </div>
+        )
+      }
+      <div class="grow w-full">
+        <h2 class="text-xl font-bold">
+          {title}
+          {draft && <span class="badge badge-warning mx-2 align-middle">Draft</span>}
+        </h2>
+        {badge && <div class={`badge ${badgeClass} my-1`}>{badge}</div>}
+        <p class="py-1 text-1xl">{desc}</p>
+        {
+          tags && !tagBase && (
+            <div class="card-actions justify-end mt-1">
+              {tags.map((tag) => (
+                <span class="badge badge-outline">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </a>
+  {
+    tags && tagBase && (
+      <div class="card-actions justify-end px-4 pb-4">
+        {tags.map((tag) => (
+          <a href={`${tagBase}/${tag}`} class="badge badge-outline">
+            {tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</div>

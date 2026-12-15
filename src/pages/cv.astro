@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TimeLineElement from "../components/cv/TimeLine.astro";
+---
+
+<BaseLayout
+  title="CV"
+  description="Kyle Jung's CV: profile, experience, education, skills and work rights."
+  sideBarActiveItemID="cv"
+>
+  <div class="mb-5">
+    <h1 class="text-3xl w-full font-bold">Profile</h1>
+  </div>
+
+  <div class="mb-10 grid gap-3">
+    <p>
+      I have spent 11 years in software and cloud engineering. Since 2023 I have been CTO and co-founder of
+      Cliwant, a Korean B2B2G SaaS company on AWS that helps businesses win public-sector work with
+      procurement, budget and tender intelligence.
+    </p>
+    <p>
+      I lead its infrastructure, security and platform, and I have led its enterprise AI projects from design
+      through to delivery. The <a class="link link-primary" href="/work/">Work</a> page has the case studies.
+    </p>
+    <p>I grew up in New Zealand and live in Seoul.</p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2 mb-10">
+    <div class="bg-base-200 border-l-4 border-primary p-4">
+      <h2 class="font-bold mb-1">Work rights</h2>
+      <p>New Zealand citizen, full working rights in Australia and New Zealand.</p>
+    </div>
+    <div class="bg-base-200 border-l-4 border-primary p-4">
+      <h2 class="font-bold mb-1">What I take on</h2>
+      <ul class="list-disc ml-5">
+        <li>Contract roles in Australia and New Zealand.</li>
+        <li>Consulting: AI delivery, and AWS access and exposure audits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Experience</h2>
+  </div>
+
+  <div class="time-line-container mb-10">
+    <TimeLineElement title="CTO & Co-Founder at Cliwant" subtitle="2023 to present">
+      <p>
+        Cliwant is a Korean B2B2G SaaS company on AWS that helps businesses win public-sector work with
+        procurement, budget and tender intelligence. I lead its infrastructure, security and platform, and I
+        have led its enterprise AI projects from design through to delivery.
+      </p>
+      <ul class="list-disc ml-5 mt-2 grid gap-1">
+        <li>
+          Led development of an LLM and RAG system that reviews full contract packages for a global
+          shipbuilder, deployed on-premise in an air-gapped network. Review time fell from about 20 hours to 2
+          per contract, with under 5% of clauses missed.
+        </li>
+        <li>
+          Led development of an AI tender analysis platform for the Korean arm of a global life-sciences
+          company, running in the client's corporate AWS environment. Client results: bid revenue up 45.5% and
+          productivity up 32%.
+        </li>
+        <li>
+          Led a second project for the same client: an AI sales intelligence platform that turns market
+          signals into next-best-action recommendations for three sales divisions, deployed on the client's
+          on-premise servers.
+        </li>
+        <li>
+          Redesigned privileged access to AWS: standing admin rights replaced with MFA-gated, time-limited
+          role assumption, and service credentials reduced to least privilege based on actual usage.
+        </li>
+        <li>
+          Moved VPN access to internal infrastructure to per-user SAML single sign-on with group-based
+          authorization, in place of shared credentials.
+        </li>
+        <li>
+          Built automated replication of hundreds of millions of procurement records from MySQL to BigQuery
+          through Datastream, and a BI analytics platform that computes statistics over 100M+ rows in under 2
+          seconds.
+        </li>
+        <li>
+          Lead AWS EKS platform operations with zero-downtime Kubernetes upgrades, containerized workloads,
+          CI/CD to ECR and Kubernetes, and observability with Datadog.
+        </li>
+      </ul>
+    </TimeLineElement>
+    <TimeLineElement title="Founder (Cohort 2) at Antler Korea" subtitle="2023">
+      <p>
+        Selected for the founder residency of Antler, a global early-stage venture capital firm. Worked
+        through co-founder matching, customer discovery and problem validation, and developed an MVP and
+        business case.
+      </p>
+    </TimeLineElement>
+    <TimeLineElement title="Product Manager at OMNIOUS.AI" subtitle="2021 to 2022">
+      <p>
+        OMNIOUS.AI is a fashion AI company whose visual recognition technology identifies fashion items in
+        images for e-commerce businesses. Led a squad that improved the customer inbound process, setting the
+        product vision and OKRs with development, design, marketing, sales and executive stakeholders.
+      </p>
+    </TimeLineElement>
+    <TimeLineElement title="Backend Engineer at OMNIOUS.AI" subtitle="2019 to 2021">
+      <p>
+        Managed AWS data-pipeline infrastructure (SQS, EC2, RDS, S3) and the Jenkins CI/CD pipeline, and
+        helped create a no-downtime deployment model with Docker images in ECR released to Kubernetes.
+        Developed REST APIs with Python and Flask on MySQL, MongoDB and Elasticsearch. Built an end-to-end
+        data pipeline from image crawling through AI attribute extraction to a daily ETL producing statistics,
+        rankings and reports.
+      </p>
+    </TimeLineElement>
+    <TimeLineElement title="Software Engineer (part-time) at Maple NZ" subtitle="2019 to 2021">
+      <p>
+        Created a serverless backend API for a walking-rewards mobile app using AWS Lambda (Python), Cognito
+        authentication, S3 and MySQL, integrated with the Google Health API.
+      </p>
+    </TimeLineElement>
+    <TimeLineElement title="CEO & Co-Founder at CROSS ERA" subtitle="2018 to 2019">
+      <p>
+        Taught myself Unity and C# and developed 13 casual 2D and 3D mobile games, leading a team of
+        engineers, designers and publishing managers through a prototype, validate, iterate and release
+        workflow driven by engagement and retention data.
+      </p>
+    </TimeLineElement>
+    <TimeLineElement title="Analyst Programmer at Gentrack" subtitle="2015 to 2017">
+      <p>
+        Main developer on a CRM upgrade for a New Zealand energy company, covering requirements analysis, B2B
+        software integration and sprint planning. Managed releases and worked on site with the client's QA and
+        project teams.
+      </p>
+    </TimeLineElement>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Education</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement
+      title="Bachelor of Engineering (Honours) in Software Engineering"
+      subtitle="2010 to 2014 at University of Auckland"
+    />
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Community</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    <TimeLineElement title="Organizer of Claudebloom" subtitle="A Claude and AI practitioner community in Korea" />
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">Skills</h2>
+  </div>
+
+  <ul class="list-disc md:columns-2 columns-1 mx-6">
+    <li>LLM and RAG systems</li>
+    <li>On-premise and air-gapped deployment</li>
+    <li>AWS IAM, MFA, SAML SSO</li>
+    <li>Privileged access and least privilege</li>
+    <li>AWS (EKS, EC2, Lambda, VPC, S3, RDS)</li>
+    <li>Kubernetes and Docker</li>
+    <li>CI/CD (Jenkins, CodeBuild)</li>
+    <li>MySQL, BigQuery, Datastream</li>
+    <li>OpenSearch and Elasticsearch</li>
+    <li>Python, Node.js, SQL, Bash</li>
+    <li>Datadog</li>
+  </ul>
+</BaseLayout>

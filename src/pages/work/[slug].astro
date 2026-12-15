@@ -1,0 +1,117 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWork } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const work = await getWork();
+  return work.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: {
+      entry,
+      prev: i > 0 ? work[i - 1] : undefined,
+      next: i < work.length - 1 ? work[i + 1] : undefined,
+    },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  prev?: CollectionEntry<"work">;
+  next?: CollectionEntry<"work">;
+}
+
+const { entry, prev, next } = Astro.props;
+const { title, summary, role, period, stack, metric, metricLabel, draft } = entry.data;
+const { Content } = await entry.render();
+---
+
+<BaseLayout title={title} description={summary} ogType="article" sideBarActiveItemID="work">
+  <div class="md:flex md:justify-center">
+    <article class="w-full max-w-[750px]">
+      <div class="text-sm breadcrumbs pt-0">
+        <ul>
+          <li><a href="/work/">Work</a></li>
+          <li>Case study</li>
+        </ul>
+      </div>
+      <h1 class="title my-2 text-4xl font-bold">{title}</h1>
+      {draft && <div class="badge badge-warning my-1">Draft</div>}
+      <p class="text-xl py-2 opacity-80">{summary}</p>
+
+      {
+        metric && (
+          <div class="bg-base-200 border-l-4 border-primary w-full p-4 my-5">
+            <p class="text-sm font-bold uppercase tracking-wide opacity-75">Result</p>
+            <p class="text-5xl font-bold text-primary whitespace-nowrap py-1">{metric}</p>
+            {metricLabel && <p class="opacity-80">{metricLabel}</p>}
+          </div>
+        )
+      }
+
+      <dl class="grid gap-x-6 gap-y-3 sm:grid-cols-[6rem_1fr] my-5">
+        <dt class="font-bold">Role</dt>
+        <dd>{role}</dd>
+        {
+          period && (
+            <>
+              <dt class="font-bold">Period</dt>
+              <dd>{period}</dd>
+            </>
+          )
+        }
+        {
+          stack.length > 0 && (
+            <>
+              <dt class="font-bold">Stack</dt>
+              <dd class="flex flex-wrap gap-2">
+                {stack.map((item) => (
+                  <span class="badge badge-outline">{item}</span>
+                ))}
+              </dd>
+            </>
+          )
+        }
+      </dl>
+
+      <div class="divider my-2"></div>
+
+      <div class="prose prose-lg max-w-none">
+        <Content />
+      </div>
+    </article>
+  </div>
+
+  <nav class="flex justify-between gap-4 mt-10" aria-label="More case studies">
+    {
+      prev ? (
+        <a href={`/work/${prev.slug}/`} class="btn btn-ghost h-auto min-h-12 py-2 max-w-[48%] flex-nowrap text-left normal-case">
+          <svg class="h-6 w-6 shrink-0 fill-current" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
+          </svg>
+          <span>
+            <span class="block text-xs font-normal opacity-75">Previous</span>
+            <span class="block">{prev.data.title}</span>
+          </span>
+        </a>
+      ) : (
+        <div />
+      )
+    }
+    {
+      next ? (
+        <a href={`/work/${next.slug}/`} class="btn btn-ghost h-auto min-h-12 py-2 max-w-[48%] flex-nowrap text-right normal-case">
+          <span>
+            <span class="block text-xs font-normal opacity-75">Next</span>
+            <span class="block">{next.data.title}</span>
+          </span>
+          <svg class="h-6 w-6 shrink-0 fill-current" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
+          </svg>
+        </a>
+      ) : (
+        <div />
+      )
+    }
+  </nav>
+</BaseLayout>

@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HorizontalCard from "../components/HorizontalCard.astro";
+import { getPosts, getWork } from "../lib/content";
+import createSlug from "../lib/createSlug";
+
+const work = await getWork();
+const last_posts = (await getPosts()).slice(0, 3);
+
+// Headline figures, each taken from the text of a case study and linked to
+// it. A figure is shown only while its case study is visible, so a draft's
+// numbers never reach a production build.
+const figures = [
+  { slug: "air-gapped-contract-review", value: "20h → 2h", label: "Review time per contract" },
+  { slug: "air-gapped-contract-review", value: "<5%", label: "Clauses missed in review" },
+  { slug: "ai-tender-analysis-platform", value: "+45.5%", label: "Client bid revenue" },
+  {
+    slug: "mysql-to-bigquery-replication-and-fast-statistics",
+    value: "<2s",
+    label: "Statistics over 100M+ rows",
+  },
+].filter((figure) => work.some((entry) => entry.slug === figure.slug));
+---
+
+<BaseLayout sideBarActiveItemID="home">
+  <div class="pb-10 mt-5">
+    <h1>
+      <span class="block text-5xl font-bold">I'm Kyle Jung.</span>
+      <span class="block text-3xl py-3 font-bold">
+        I build AI systems for document-heavy enterprise work, and I run AWS platforms and their security.
+      </span>
+    </h1>
+    <div class="py-2 text-lg">
+      <p>
+        I am CTO and co-founder of Cliwant, a Korean B2B2G SaaS company on AWS that helps businesses win
+        public-sector work with procurement, budget and tender intelligence. There I have led enterprise AI
+        projects from design through to delivery, including systems that run inside the client's own
+        environment, while leading infrastructure, security and platform.
+      </p>
+      <p class="mt-4">
+        I am a New Zealand citizen based in Seoul. I take contract roles in Australia and New Zealand, and I
+        consult on AI delivery and AWS security. More on the <a class="link link-primary" href="/cv/">CV</a> page.
+      </p>
+    </div>
+    <div class="mt-8">
+      <a class="btn btn-primary" href="/work/">See the work</a>
+      <a class="btn btn-outline ml-5" href="/cv/">CV</a>
+    </div>
+  </div>
+
+  {
+    figures.length > 0 && (
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-12">
+        {figures.map((figure) => (
+          <a
+            href={`/work/${figure.slug}/`}
+            class="rounded-lg bg-base-200 px-4 py-4 transition ease-in-out hover:shadow-xl hover:scale-[102%]"
+          >
+            <div class="text-2xl sm:text-3xl font-bold text-primary whitespace-nowrap">{figure.value}</div>
+            <div class="text-sm opacity-75 mt-1">{figure.label}</div>
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  <div>
+    <h2 class="text-3xl w-full font-bold mb-2">Selected work</h2>
+  </div>
+
+  {
+    work.map((entry, i) => (
+      <>
+        {i > 0 && <div class="divider my-0" />}
+        <HorizontalCard
+          title={entry.data.title}
+          desc={entry.data.summary}
+          url={`/work/${entry.slug}/`}
+          badge={entry.data.metric && [entry.data.metric, entry.data.metricLabel].filter(Boolean).join(" ")}
+          badgeClass="badge-primary"
+          draft={entry.data.draft}
+        />
+      </>
+    ))
+  }
+
+  {
+    last_posts.length > 0 && (
+      <>
+        <div>
+          <h2 class="text-3xl w-full font-bold mb-5 mt-10">Latest writing</h2>
+        </div>
+        {last_posts.map((post) => (
+          <>
+            <HorizontalCard
+              title={post.data.title}
+              desc={post.data.description}
+              url={"/writing/" + createSlug(post.data.title, post.slug) + "/"}
+              badge={post.data.badge}
+              draft={post.data.draft}
+            />
+            <div class="divider my-0" />
+          </>
+        ))}
+      </>
+    )
+  }
+</BaseLayout>
