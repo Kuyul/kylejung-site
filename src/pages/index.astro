@@ -75,6 +75,8 @@ const figures = [
           url={`/work/${entry.slug}/`}
           badge={entry.data.metric && [entry.data.metric, entry.data.metricLabel].filter(Boolean).join(" ")}
           badgeClass="badge-accent"
+          cover={entry.data.cover}
+          coverAlt={entry.data.coverAlt}
           draft={entry.data.draft}
         />
       </>

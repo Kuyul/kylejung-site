@@ -13,6 +13,10 @@ const workSchema = z.object({
     // what it measures. Use a figure that is stated in the case study text.
     metric: z.string().optional(),
     metricLabel: z.string().optional(),
+    // Card image on /work/ and the home page: a path under public/, usually the
+    // case study's architecture diagram. coverAlt describes it for screen readers.
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     order: z.number(),
     draft: z.boolean().default(false),
 });

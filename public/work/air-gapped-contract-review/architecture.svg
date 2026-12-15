@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d" font-family="Inter, 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Air-gapped contract review: data flow</title>
+  <desc id="d">A contract package and a risk checklist enter a pipeline that runs entirely inside the client network: text extraction, chunking, a local embedding model and vector index, retrieval per checklist item, two passes through a self-hosted LLM, translation, and a review app. No call leaves the network.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2326"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A2423A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="519" rx="8" fill="#F6F5F0" stroke="#DFDED6"/>
+  <rect x="20" y="60" width="920" height="440" rx="8" fill="none" stroke="#8A5A3B" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="32" y="81" font-size="13" font-weight="600" fill="#8A5A3B" letter-spacing="0.4">CLIENT NETWORK: ON-PREMISE, AIR-GAPPED</text>
+  <rect x="330" y="10" width="300" height="38" rx="6" fill="#F6F5F0" stroke="#51606B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="480.0" y="34.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">External LLM and cloud APIs</text>
+  <path d="M480 92 L480 52" fill="none" stroke="#A2423A" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ab)"/>
+  <path d="M473 67 L487 81 M487 67 L473 81" stroke="#A2423A" stroke-width="2.5"/>
+  <text x="500" y="80" text-anchor="start" font-size="12.5" font-weight="400" fill="#A2423A">no outbound path</text>
+  <rect x="44" y="112" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="139.0" y="145.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Contract package</text>
+  <text x="139.0" y="164.5" text-anchor="middle" font-size="13" fill="#51606B">thousands of pages</text>
+  <rect x="44" y="318" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="139.0" y="351.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Risk checklist</text>
+  <text x="139.0" y="370.5" text-anchor="middle" font-size="13" fill="#51606B">one question per item</text>
+  <rect x="280" y="112" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="375.0" y="145.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Text extraction</text>
+  <text x="375.0" y="164.5" text-anchor="middle" font-size="13" fill="#51606B">sections and page numbers</text>
+  <rect x="516" y="112" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="611.0" y="145.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Chunking</text>
+  <text x="611.0" y="164.5" text-anchor="middle" font-size="13" fill="#51606B">by section, size-capped</text>
+  <rect x="726" y="112" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="821.0" y="145.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Embeddings + index</text>
+  <text x="821.0" y="164.5" text-anchor="middle" font-size="13" fill="#51606B">local model, vector store</text>
+  <path d="M234 149 L278 149" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M470 149 L514 149" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M706 149 L724 149" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="280" y="318" width="190" height="74" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="375.0" y="351.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Retrieval</text>
+  <text x="375.0" y="370.5" text-anchor="middle" font-size="13" fill="#51606B">top passages per item</text>
+  <path d="M234 355 L278 355" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M821 186 L821 250 L375 250 L375 316" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="598" y="243" text-anchor="middle" font-size="12.5" fill="#51606B">indexed passages</text>
+  <rect x="516" y="300" width="190" height="110" rx="6" fill="#24465A" stroke="#24465A" stroke-width="1.5"/>
+  <text x="611.0" y="334.5" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Self-hosted LLM</text>
+  <text x="611.0" y="353.5" text-anchor="middle" font-size="13" fill="#DCE6EC">1. relevant? with reason</text>
+  <text x="611.0" y="370.5" text-anchor="middle" font-size="13" fill="#DCE6EC">2. extract clause, answer</text>
+  <text x="611.0" y="387.5" text-anchor="middle" font-size="13" fill="#DCE6EC">few-shot examples per item</text>
+  <path d="M470 355 L514 355" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="726" y="300" width="190" height="110" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="821.0" y="334.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Review app</text>
+  <text x="821.0" y="353.5" text-anchor="middle" font-size="13" fill="#51606B">results by checklist item</text>
+  <text x="821.0" y="370.5" text-anchor="middle" font-size="13" fill="#51606B">reviewer verdicts</text>
+  <text x="821.0" y="387.5" text-anchor="middle" font-size="13" fill="#51606B">spreadsheet export</text>
+  <path d="M706 355 L724 355" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="480" y="452" text-anchor="middle" font-size="13.5" font-weight="400" fill="#1F2326">Every result keeps its section, page, extracted clause and the model&#x27;s stated reason.</text>
+  <text x="480" y="474" text-anchor="middle" font-size="13.5" font-weight="400" fill="#51606B">Answers are translated to Korean inside the network before review.</text>
+</svg>

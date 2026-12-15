@@ -27,6 +27,8 @@ const work = await getWork();
           url={`/work/${entry.slug}/`}
           metric={entry.data.metric}
           metricLabel={entry.data.metricLabel}
+          cover={entry.data.cover}
+          coverAlt={entry.data.coverAlt}
           tags={entry.data.stack}
           draft={entry.data.draft}
         />

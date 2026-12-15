@@ -132,3 +132,46 @@ h3,
 .time-line-container>div:last-child .education__time>.education__line {
     display: none;
 }
+
+/* Card cover: the picture in a work card, cropped to a fixed band above the figure. */
+.cafe-card__cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: #F6F5F0;
+    border-bottom: 1px solid oklch(var(--b3));
+}
+
+/* Figures in case studies and posts: diagrams and screenshots with a caption. */
+.prose figure {
+    margin: 2rem 0;
+}
+
+.prose figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid oklch(var(--b3));
+    border-radius: 0.5rem;
+    background-color: #F6F5F0;
+}
+
+.prose figure figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: oklch(var(--bc) / 0.75);
+}
+
+/* Diagrams keep a readable size on narrow screens and scroll sideways instead. */
+.prose figure.diagram .diagram__scroll {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+}
+
+.prose figure.diagram img {
+    width: 100%;
+    min-width: 40rem;
+}

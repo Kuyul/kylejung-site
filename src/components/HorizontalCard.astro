@@ -1,7 +1,9 @@
 ---
-// The template's horizontal card. In place of a picture it can show a headline
-// figure (metric + metricLabel) in the slot the picture used to take.
+// The template's horizontal card. The picture slot shows an optional cover image
+// with the headline figure (metric + metricLabel) under it, or the figure alone.
 const {
+  cover,
+  coverAlt = "",
   title,
   desc,
   url,
@@ -20,10 +22,25 @@ const {
   <a href={url} target={target} class="block">
     <div class="hero-content max-w-none flex-col md:flex-row">
       {
-        metric && (
-          <div class="cafe-inset w-full md:w-[13rem] shrink-0 px-4 py-5 md:text-center">
-            <div class="cafe-figure text-3xl text-accent whitespace-nowrap">{metric}</div>
-            {metricLabel && <div class="text-sm opacity-80 mt-1">{metricLabel}</div>}
+        (cover || metric) && (
+          <div class="cafe-inset w-full md:w-[15rem] shrink-0 overflow-hidden md:text-center">
+            {cover && (
+              <img
+                src={cover}
+                alt={coverAlt}
+                class="cafe-card__cover"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="520"
+              />
+            )}
+            {metric && (
+              <div class="px-4 py-4">
+                <div class="cafe-figure text-3xl text-accent whitespace-nowrap">{metric}</div>
+                {metricLabel && <div class="text-sm opacity-80 mt-1">{metricLabel}</div>}
+              </div>
+            )}
           </div>
         )
       }
