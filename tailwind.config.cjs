@@ -16,9 +16,9 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				// Both families are self-hosted through @fontsource (imported in src/styles/global.css).
+				// Inter is self-hosted through @fontsource (imported in src/styles/global.css).
 				sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
-				display: ['"Fraunces Variable"', 'Fraunces', 'Georgia', '"Times New Roman"', 'serif'],
+				display: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 			},
 		},
 	},

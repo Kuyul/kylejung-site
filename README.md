@@ -71,7 +71,7 @@ Two daisyUI themes, set in `tailwind.config.cjs` and named in `src/config.ts`: `
 `cafe-night` (dark), a corporate cafe palette: cool neutrals and charcoal with a slate-teal primary
 for links, buttons and the active menu item (`#24465A` in the light theme, `#8FB7CC` in the dark
 theme), and coffee brown as a quiet accent for the cup icon, the wordmark line and the figures
-(`#8A5A3B` light, `#C9A27E` dark). Headings use Fraunces and body text uses Inter, both self-hosted
+(`#8A5A3B` light, `#C9A27E` dark). Headings and body text use Inter, self-hosted
 through `@fontsource`. Corners are small (0.5rem cards, 0.375rem buttons and badges) and cards use a
 thin border in place of a shadow. The shared card and menu-board styles are in
 `src/styles/global.css`. The site follows the
