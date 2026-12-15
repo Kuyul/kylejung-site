@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="t d" font-family="Inter, 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Project timeline, 2026</title>
+  <desc id="d">Project timeline in 2026: proof of concept from January to March, business interviews in late May and June, six sprints from mid June to early September, migration to on-premise servers in August and September, user acceptance testing from 9 to 23 September, go-live on 30 September, and hypercare until sign-off on 21 October.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2326"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A2423A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="443" rx="8" fill="#F6F5F0" stroke="#DFDED6"/>
+  <text x="20" y="34" text-anchor="start" font-size="16" font-weight="600" fill="#1F2326">Project timeline, 2026</text>
+  <text x="22" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Jan to Mar</text>
+  <rect x="20" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="126.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Proof of concept</text>
+  <text x="126.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">97 public sources</text>
+  <text x="126.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">scoring prototype</text>
+  <text x="258" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Late May to Jun</text>
+  <rect x="256" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Interviews</text>
+  <text x="362.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">three divisions</text>
+  <text x="362.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">scope reset</text>
+  <text x="494" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Mid Jun to early Sep</text>
+  <rect x="492" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Six sprints</text>
+  <text x="598.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">weekly reviews</text>
+  <text x="598.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">with each division</text>
+  <text x="730" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Aug to Sep</text>
+  <rect x="728" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="834.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">On-prem move</text>
+  <text x="834.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">client VMs</text>
+  <text x="834.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">single sign-on</text>
+  <text x="22" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">9 to 23 Sep</text>
+  <rect x="20" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="126.0" y="230.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">UAT</text>
+  <text x="126.0" y="249.0" text-anchor="middle" font-size="13" fill="#51606B">sessions per user</text>
+  <text x="126.0" y="266.0" text-anchor="middle" font-size="13" fill="#51606B">five test cases</text>
+  <text x="258" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">30 Sep</text>
+  <rect x="256" y="204" width="212" height="76" rx="6" fill="#24465A" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="247.0" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Go-live</text>
+  <text x="494" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">To 21 Oct</text>
+  <rect x="492" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="230.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Hypercare</text>
+  <text x="598.0" y="249.0" text-anchor="middle" font-size="13" fill="#51606B">weekly meetings</text>
+  <text x="598.0" y="266.0" text-anchor="middle" font-size="13" fill="#51606B">then sign-off</text>
+  <path d="M232 112.0 L254 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 112.0 L490 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M704 112.0 L726 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M834.0 150 L834.0 166 L126.0 166 L126.0 202" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M232 242.0 L254 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 242.0 L490 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <circle cx="28" cy="345.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="350" text-anchor="start" font-size="13.5" font-weight="400" fill="#1F2326">System integration testing was planned for 2 to 4 September, ahead of UAT.</text>
+  <circle cx="28" cy="369.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="374" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">The hypercare period was set at four weeks at the client&#x27;s request; the first plan had one week.</text>
+  <circle cx="28" cy="393.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="398" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">One acceptance figure was missed in UAT and re-evaluated with users before sign-off.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d" font-family="Inter, 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">AI sales intelligence platform: data flow</title>
+  <desc id="d">Public sources and the client&#x27;s internal sales data feed a pipeline on the client&#x27;s on-premise servers: collection, a raw layer, a cleaned layer with LLM field extraction, and a service layer with division mapping and scoring, synced to a search index. The web app shows signals, accounts, boxes and next best actions, and user ratings and feedback are written back to the database.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2326"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A2423A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="539" rx="8" fill="#F6F5F0" stroke="#DFDED6"/>
+  <rect x="230" y="20" width="710" height="500" rx="8" fill="none" stroke="#8A5A3B" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="242" y="41" font-size="13" font-weight="600" fill="#8A5A3B" letter-spacing="0.4">CLIENT NETWORK: ON-PREMISE SERVERS</text>
+  <rect x="20" y="70" width="180" height="92" rx="6" fill="#F6F5F0" stroke="#51606B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="110.0" y="95.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Public sources</text>
+  <text x="110.0" y="114.5" text-anchor="middle" font-size="13" fill="#51606B">government R&amp;D, policy</text>
+  <text x="110.0" y="131.5" text-anchor="middle" font-size="13" fill="#51606B">news, papers</text>
+  <text x="110.0" y="148.5" text-anchor="middle" font-size="13" fill="#51606B">account websites</text>
+  <rect x="20" y="300" width="180" height="92" rx="6" fill="#F6F5F0" stroke="#51606B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="110.0" y="325.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Client internal data</text>
+  <text x="110.0" y="344.5" text-anchor="middle" font-size="13" fill="#51606B">sales history</text>
+  <text x="110.0" y="361.5" text-anchor="middle" font-size="13" fill="#51606B">CRM activity</text>
+  <text x="110.0" y="378.5" text-anchor="middle" font-size="13" fill="#51606B">visit notes</text>
+  <rect x="256" y="78" width="150" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="331.0" y="112.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Collection</text>
+  <text x="331.0" y="131.5" text-anchor="middle" font-size="13" fill="#51606B">scheduled per board</text>
+  <rect x="430" y="78" width="150" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="505.0" y="104.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Raw layer</text>
+  <text x="505.0" y="123.0" text-anchor="middle" font-size="13" fill="#51606B">source and time kept</text>
+  <text x="505.0" y="140.0" text-anchor="middle" font-size="13" fill="#51606B">nothing changed</text>
+  <rect x="604" y="78" width="150" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="679.0" y="104.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Cleaned layer</text>
+  <text x="679.0" y="123.0" text-anchor="middle" font-size="13" fill="#51606B">dedup, null handling</text>
+  <text x="679.0" y="140.0" text-anchor="middle" font-size="13" fill="#51606B">LLM field extraction</text>
+  <rect x="778" y="78" width="140" height="76" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="848.0" y="104.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Service layer</text>
+  <text x="848.0" y="123.0" text-anchor="middle" font-size="13" fill="#51606B">division mapping</text>
+  <text x="848.0" y="140.0" text-anchor="middle" font-size="13" fill="#51606B">scoring</text>
+  <path d="M200 116 L254 116" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M406 116 L428 116" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M580 116 L602 116" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M754 116 L776 116" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="256" y="300" width="200" height="92" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="356.0" y="334.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Relational database</text>
+  <text x="356.0" y="353.0" text-anchor="middle" font-size="13" fill="#51606B">system of record</text>
+  <text x="356.0" y="370.0" text-anchor="middle" font-size="13" fill="#51606B">accounts, revenue, notes</text>
+  <rect x="490" y="300" width="200" height="92" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="590.0" y="334.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Search index</text>
+  <text x="590.0" y="353.0" text-anchor="middle" font-size="13" fill="#51606B">keyword and vector search</text>
+  <text x="590.0" y="370.0" text-anchor="middle" font-size="13" fill="#51606B">aggregations</text>
+  <rect x="724" y="290" width="194" height="112" rx="6" fill="#24465A" stroke="#24465A" stroke-width="1.5"/>
+  <text x="821.0" y="325.5" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Web app</text>
+  <text x="821.0" y="344.5" text-anchor="middle" font-size="13" fill="#DCE6EC">signal and account views</text>
+  <text x="821.0" y="361.5" text-anchor="middle" font-size="13" fill="#DCE6EC">boxes, next best actions</text>
+  <text x="821.0" y="378.5" text-anchor="middle" font-size="13" fill="#DCE6EC">reports, single sign-on</text>
+  <path d="M200 346 L254 346" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M848 154 L848 220 L590 220 L590 298" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="716" y="213" text-anchor="middle" font-size="12.5" fill="#51606B">bulk sync</text>
+  <path d="M456 346 L488 346" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M690 346 L722 346" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M820 402 L820 462 L356 462 L356 394" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="588" y="455" text-anchor="middle" font-size="12.5" fill="#51606B">ratings and feedback</text>
+  <text x="585" y="500" text-anchor="middle" font-size="13" font-weight="400" fill="#51606B">Signals are mapped and scored per division. Related data and next best actions are produced when a user asks.</text>
+</svg>

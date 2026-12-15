@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="t d" font-family="Inter, 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Delivery timeline, 2025</title>
+  <desc id="d">Delivery timeline in 2025: sprints 3 to 6 from January to April covering search filters, specification comparison, cost sheets, project management and the dashboard; migration into the client environment in late April and May; user acceptance testing in mid to late May; go-live on 2 June; hypercare in June; dashboard releases on 30 June and 7 July.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2326"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A2423A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="443" rx="8" fill="#F6F5F0" stroke="#DFDED6"/>
+  <text x="20" y="34" text-anchor="start" font-size="16" font-weight="600" fill="#1F2326">Delivery timeline, 2025</text>
+  <text x="22" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Jan</text>
+  <rect x="20" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="126.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Sprint 3</text>
+  <text x="126.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">search filters</text>
+  <text x="126.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">spec comparison</text>
+  <text x="258" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Feb</text>
+  <rect x="256" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Sprints 4, 5</text>
+  <text x="362.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">cost sheets</text>
+  <text x="362.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">reagent matching</text>
+  <text x="494" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Mar to Apr</text>
+  <rect x="492" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Sprint 6</text>
+  <text x="598.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">dashboard scope</text>
+  <text x="598.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">equipment matching</text>
+  <text x="730" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Late Apr to May</text>
+  <rect x="728" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="834.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Migration</text>
+  <text x="834.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">database and services</text>
+  <text x="834.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">into client AWS</text>
+  <text x="22" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">Mid to late May</text>
+  <rect x="20" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="126.0" y="230.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">UAT</text>
+  <text x="126.0" y="249.0" text-anchor="middle" font-size="13" fill="#51606B">22 requests</text>
+  <text x="126.0" y="266.0" text-anchor="middle" font-size="13" fill="#51606B">12 fixed before go-live</text>
+  <text x="258" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">2 Jun</text>
+  <rect x="256" y="204" width="212" height="76" rx="6" fill="#24465A" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="230.0" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Go-live</text>
+  <text x="362.0" y="249.0" text-anchor="middle" font-size="13" fill="#DCE6EC">hypercare starts</text>
+  <text x="362.0" y="266.0" text-anchor="middle" font-size="13" fill="#DCE6EC">daily issue check</text>
+  <text x="494" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">30 Jun, 7 Jul</text>
+  <rect x="492" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="238.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Dashboard</text>
+  <text x="598.0" y="257.5" text-anchor="middle" font-size="13" fill="#51606B">two patch releases</text>
+  <path d="M232 112.0 L254 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 112.0 L490 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M704 112.0 L726 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M834.0 150 L834.0 166 L126.0 166 L126.0 202" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M232 242.0 L254 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 242.0 L490 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <circle cx="28" cy="345.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="350" text-anchor="start" font-size="13.5" font-weight="400" fill="#1F2326">Matching algorithms and the specification extraction were built alongside the sprints, from January through April.</text>
+  <circle cx="28" cy="369.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="374" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">Vulnerability scan findings on the new infrastructure were patched during UAT.</text>
+  <circle cx="28" cy="393.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="398" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">Deliverable documents were written and reviewed in June and handed over in early July.</text>
+</svg>

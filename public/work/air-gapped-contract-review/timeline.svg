@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="t d" font-family="Inter, 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Main project timeline, 2025</title>
+  <desc id="d">Timeline of the main project in 2025: start on 1 February, first review on 27 March at 66 percent, hybrid search on 11 April at 76 percent, 80 then 93 percent on 21 April, 98 percent on 23 April, two more documents on 10 May, service development complete on 30 May, and a fifth document checked on 18 June.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F2326"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A2423A"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="959" height="443" rx="8" fill="#F6F5F0" stroke="#DFDED6"/>
+  <text x="20" y="34" text-anchor="start" font-size="16" font-weight="600" fill="#1F2326">Main project timeline, 2025</text>
+  <text x="22" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">1 Feb</text>
+  <rect x="20" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#8A5A3B" stroke-width="1.5"/>
+  <text x="126.0" y="108.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Start</text>
+  <text x="126.0" y="127.5" text-anchor="middle" font-size="13" fill="#51606B">checklist to 205 items</text>
+  <text x="258" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">27 Mar</text>
+  <rect x="256" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">First review</text>
+  <text x="362.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">vector search only</text>
+  <text x="362.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">66%</text>
+  <text x="494" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">11 Apr</text>
+  <rect x="492" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Hybrid search</text>
+  <text x="598.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">plus cross-references</text>
+  <text x="598.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">76%</text>
+  <text x="730" y="64" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">21 to 23 Apr</text>
+  <rect x="728" y="74" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="834.0" y="100.0" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Prompt work</text>
+  <text x="834.0" y="119.0" text-anchor="middle" font-size="13" fill="#51606B">80%, 93%, then 98%</text>
+  <text x="834.0" y="136.0" text-anchor="middle" font-size="13" fill="#51606B">after answer set cleanup</text>
+  <text x="22" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">10 May</text>
+  <rect x="20" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="126.0" y="238.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Two more docs</text>
+  <text x="126.0" y="257.5" text-anchor="middle" font-size="13" fill="#51606B">95% and 97%</text>
+  <text x="258" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">30 May</text>
+  <rect x="256" y="204" width="212" height="76" rx="6" fill="#FFFFFF" stroke="#24465A" stroke-width="1.5"/>
+  <text x="362.0" y="238.5" text-anchor="middle" font-size="15" font-weight="600" fill="#1F2326">Service built</text>
+  <text x="362.0" y="257.5" text-anchor="middle" font-size="13" fill="#51606B">review app complete</text>
+  <text x="494" y="194" text-anchor="start" font-size="12.5" font-weight="600" fill="#8A5A3B">18 Jun</text>
+  <rect x="492" y="204" width="212" height="76" rx="6" fill="#24465A" stroke="#24465A" stroke-width="1.5"/>
+  <text x="598.0" y="238.5" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Fifth document</text>
+  <text x="598.0" y="257.5" text-anchor="middle" font-size="13" fill="#DCE6EC">96.5%, target met</text>
+  <path d="M232 112.0 L254 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 112.0 L490 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M704 112.0 L726 112.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M834.0 150 L834.0 166 L126.0 166 L126.0 202" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M232 242.0 L254 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M468 242.0 L490 242.0" fill="none" stroke="#1F2326" stroke-width="1.5" marker-end="url(#a)"/>
+  <circle cx="28" cy="345.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="350" text-anchor="start" font-size="13.5" font-weight="400" fill="#1F2326">Percentages are the share of answer-set passages the pipeline found, on the first evaluation document until 23 April.</text>
+  <circle cx="28" cy="369.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="374" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">The answer set itself grew from 160 to 282 passages over three rounds of human review.</text>
+  <circle cx="28" cy="393.5" r="3" fill="#8A5A3B"/>
+  <text x="40" y="398" text-anchor="start" font-size="13.5" font-weight="400" fill="#51606B">A proof of concept ran before this, from July to September 2024.</text>
+</svg>

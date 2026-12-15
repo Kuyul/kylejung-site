@@ -27,3 +27,6 @@ src/content/work/llm-workloads-on-microsoft-foundry.md
 src/pages/_services.astro
 public/work/rfp-requirement-extraction/
 public/work/llm-workloads-on-microsoft-foundry/
+
+# local-only notes (source ledger)
+.local/

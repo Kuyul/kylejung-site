@@ -55,17 +55,75 @@ I led development of an AI tender analysis platform that covers that chain from 
 
 **Application.** An API and a web app give users tender search, specification analysis, bid scenarios, cost sheets and a dashboard. Sign-in goes through SAML single sign-on with the client's identity provider.
 
-### The hard parts
+**Releases.** There are separate UAT and production environments, each with its own registry. Every build is pushed under a version tag as well as a moving tag, so rolling back is a matter of pointing the moving tag at the previous version.
 
-**The dashboard was a query problem.** Dashboard requirements grew during the project. The dashboard computes statistics over a large body of tender and contract data on request, with many filters that have to behave the same way on every chart, and it needed tight query optimization to be usable. We agreed with the client to go live with the core system and ship the dashboard as patches after go-live, in two releases. On the code side, the dashboard queries share one filter function, so a filter does not mean one thing on one chart and another thing on the next.
+## Process
 
-**Security rules that move.** The client's security automation later began enforcing the newer version of the EC2 instance metadata service. Most of our services ran in containers and got their AWS credentials from the instance role, and a test showed that with the default network hop limit, a container could not complete the token request. Enforcing the rule as it stood would have broken document downloads and uploads. I raised the hop limit first, verified credentials from inside running containers, and only then enforced the new setting, with no downtime.
+The project ran in sprints against a 26-week plan. Each sprint opened with a requirements meeting with the client for one group of screens, followed by screen design and review. A weekly status report tracked planned against actual progress for each phase and listed open issues with a due date and a status.
 
-**Releases a client can roll back.** There are separate UAT and production environments, each with its own registry. Every build is pushed under a version tag as well as a moving tag, so rolling back is a matter of pointing the moving tag at the previous version.
+### Timeline
 
-### Delivery
+<figure class="diagram">
+  <div class="diagram__scroll">
+    <a href="/work/ai-tender-analysis-platform/timeline.svg"><img src="/work/ai-tender-analysis-platform/timeline.svg" alt="Delivery timeline in 2025: sprints 3 to 6 from January to April covering search filters, specification comparison, cost sheets, project management and the dashboard; migration into the client environment in late April and May; user acceptance testing in mid to late May; go-live on 2 June; hypercare in June; dashboard releases on 30 June and 7 July." width="960" height="444" loading="lazy" decoding="async" /></a>
+  </div>
+  <figcaption>Dates from the weekly status reports. Open the diagram for full size.</figcaption>
+</figure>
 
-The project ran in sprints against a 26-week plan, with weekly status reports to the client that tracked planned against actual progress for each phase. During user acceptance testing, issues and the enhancements the client rated critical or high took priority over new work, which is what moved the dashboard to the post-go-live patches.
+- **January 2025.** Sprint 3: tender search filters and the comparison of the client's own items against a tender specification. Work on the reagent matching algorithm starts, and we watch a change to the public procurement API.
+- **February.** Sprints 4 and 5: cost sheets, project management, keyword groups, member management. The reagent and equipment analysis algorithms are built, then name-based reagent matching and the mapping of substitute and competitor products.
+- **March to mid-April.** Sprint 6: dashboard requirements, bid scenario design, and analysis of the ERP data set. The specification analysis, cost sheet and scenario features are built on top of the matching work, and the ERP refresh is automated.
+- **Late April to mid-May.** Migration: the database and services move into the infrastructure the client had provisioned. The UAT environment and a logging server are set up, the collection and processing batch jobs are deployed, and infrastructure permissions are configured.
+- **Mid to late May.** User acceptance testing.
+- **2 June.** Go-live, followed by a hypercare period with a daily check of open issues.
+- **30 June and 7 July.** The dashboard ships in two patch releases.
+- **June to early July.** Deliverable documents are written, reviewed and handed over.
+
+## Problems and fixes
+
+### Catalog matching was several problems
+
+Matching a tender to the catalog did not come out as one algorithm. Reagents ended up with their own analysis and with matching on product name. Equipment ended up with specification extraction and an LLM comparison of specifications. Neither covers a tender that names another vendor's product, so we also built a mapping from competitor products to in-house equivalents and a separate mapping of substitutes, each with its own data set to analyze first.
+
+This took most of the build phase. The weekly reports show the matching algorithms as open work items from January through April, sprint after sprint, while the screens that depend on them were designed in parallel.
+
+### The dashboard grew past the plan
+
+Dashboard requirements came in during the last sprint and were larger than planned. In April we agreed with the client that the core system did not depend on the dashboard, and that it would ship as a patch within three weeks of go-live.
+
+Two things moved that date. First, issues from acceptance testing took priority, and the date moved to 30 June. Second, the dashboard computes statistics over a large body of tender and contract data on request, with many filters, and it needed tight query optimization to be usable. That was more work than estimated. We split it into two releases: the tender tab on 30 June and the project tab on 7 July. On the code side, the dashboard queries share one filter function, so a filter does not mean one thing on one chart and another thing on the next.
+
+The cost was a dashboard that arrived five weeks after go-live. Go-live itself did not move.
+
+### More acceptance requests than time before go-live
+
+User acceptance testing produced 22 requests. We sorted them with the client: 12 could be fixed before go-live and were, and 10 were scheduled as patches. After go-live the patch list stood at 14 items. Requests that were enhancements were rated by priority, and the ones rated high were scheduled first after go-live.
+
+A vulnerability scan of the new infrastructure ran in the same weeks, and its findings were patched alongside the acceptance fixes.
+
+### A collection outage left duplicates behind
+
+More than a year into operation, a failure on the public procurement API side stopped the scheduled collection for two days. We backfilled the missing days with a separate one-off service while the regular jobs were parked.
+
+The backfill itself worked. The damage came from run order. The load step ran twice, once by hand and once on schedule, without the enrichment step between the two runs, and one day's attachment records were loaded twice: 5,923 duplicate rows, and 1,895 documents whose text was duplicated in the search index. The parked jobs were also not released on time, which left a second gap of two days to recollect.
+
+The fix was a second backfill in the right order, and a delete script for the duplicates, prepared together with its rollback and held for approval before running. What it cost was several days in which recent tenders were incomplete.
+
+### Security rules that move
+
+The client's security automation later began enforcing the newer version of the EC2 instance metadata service, with a deadline after which it would change resources on its own. Most of our services ran in containers and got their AWS credentials from the instance role, and a test showed that with the default network hop limit, a container could not complete the token request. Enforcing the rule as it stood would have broken document downloads and uploads. I raised the hop limit first, verified credentials from inside running containers, and only then enforced the new setting, with no downtime.
+
+### An endpoint without an authentication check
+
+A client security review reported an API endpoint that answered without a signed-in session. We fixed it in a day, but the report pointed at a larger cause: authentication was checked in each endpoint, and nothing rejected a request by default. A check that someone forgot was an open endpoint.
+
+We audited the rest of the API ourselves, found six more issues of the same family, and fixed five of them that day across a series of small releases. The fix had a side effect. Password sign-in was the one call that has to work without a session, and it stopped working until we gave it a dedicated endpoint.
+
+A later review of the single sign-on endpoint raised two findings. One was a false positive: signatures were being validated, but a failed validation redirected to the same page as an unknown user, so the two looked alike from outside. We gave validation failures their own response, turned on strict validation of the sign-on message, and stopped returning stack traces in error responses.
+
+## Quality checks and acceptance
+
+Unit and integration test scenarios and their results were part of the deliverable set. Acceptance was the client's UAT in a dedicated environment, with each request recorded, classified as a fix or an enhancement, and given a priority. During hypercare, open issues were checked daily.
 
 ## Result
 
@@ -74,6 +132,8 @@ Client results:
 - Bid revenue up 45.5%.
 - Productivity up 32%.
 
+The platform went live on 2 June 2025 and has stayed in operation since, with the operations work described above. Handover included the requirements, interface, table and program design documents, test scenarios and results, an implementation plan, and operator and user manuals.
+
 ## Notes
 
-A second project for the same client followed: an AI sales intelligence platform that turns market signals (government R&D projects, tenders, news and research papers) into next-best-action recommendations for three sales divisions. That one is deployed on the client's on-premise servers, with client data kept inside its network, and was taken through user acceptance testing and hypercare.
+A second project for the same client followed: [an AI sales intelligence platform](/work/ai-sales-intelligence-platform/) for three of its sales divisions.
