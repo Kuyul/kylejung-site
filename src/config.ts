@@ -15,7 +15,7 @@ export const PROFILE_IMAGE = '/profile.svg';
 // The sidebar icons and the Contact page render only the non-empty values.
 // With both empty, the Contact page says "Contact details coming soon."
 export const CONTACT_EMAIL = '';
-export const LINKEDIN_URL = '';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/kyle-jjj/';
 
 // false: the file name of a post is its URL (my-post.md -> /writing/my-post/).
 export const GENERATE_SLUG_FROM_TITLE = false;
