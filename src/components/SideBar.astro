@@ -3,9 +3,10 @@ import SideBarFooter from "./SideBarFooter.astro";
 import SideBarMenu from "./SideBarMenu.astro";
 import CoffeeCup from "./CoffeeCup.astro";
 import LanguageToggle from "./LanguageToggle.astro";
-import { AUTHOR, PROFILE_IMAGE, SITE_LANGUAGE } from "../config";
-import { localePath } from "../i18n";
+import { PROFILE_IMAGE, SITE_LANGUAGE } from "../config";
+import { localePath, ui, type Lang } from "../i18n";
 const { sideBarActiveItemID, lang = SITE_LANGUAGE, alternates = [] } = Astro.props;
+const siteName = ui[lang as Lang].siteName;
 ---
 
 <!-- The sidebar follows the page language: menu labels and links stay inside /ko/ on Korean pages. -->
@@ -17,14 +18,14 @@ const { sideBarActiveItemID, lang = SITE_LANGUAGE, alternates = [] } = Astro.pro
         <div class="avatar transition ease-in-out block m-auto">
           <div class="w-[7.5rem] rounded-full border border-base-300">
             <!-- The picture path is PROFILE_IMAGE in src/config.ts. -->
-            <img class="mask mask-circle" width="300" height="300" src={PROFILE_IMAGE} alt={AUTHOR} />
+            <img class="mask mask-circle" width="300" height="300" src={PROFILE_IMAGE} alt={siteName} />
           </div>
         </div>
         <!-- Wordmark: the name, with the site's domain under it. -->
         <div class="mt-4 text-center">
           <div class="flex items-center justify-center gap-2">
             <CoffeeCup class="text-accent shrink-0" size={26} />
-            <span class="font-display text-2xl font-semibold leading-tight">{AUTHOR}</span>
+            <span class="font-display text-2xl font-semibold leading-tight">{siteName}</span>
           </div>
           <div class="cafe-wordmark__domain mt-1">kylejungai.com</div>
         </div>

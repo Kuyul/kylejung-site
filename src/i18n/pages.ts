@@ -10,7 +10,7 @@ export const workIndex = {
   },
   ko: {
     title: '프로젝트',
-    description: 'Kyle Jung이 수행한 엔터프라이즈 AI 시스템과 그 시스템이 돌아가는 AWS 플랫폼 프로젝트 사례.',
+    description: '정구열이 수행한 엔터프라이즈 AI 시스템과 그 시스템이 돌아가는 AWS 플랫폼 프로젝트 사례.',
     intro: 'Cliwant에서 수행한 프로젝트 사례입니다. 사례마다 문제, 직접 만든 것, 결과를 다룹니다.',
   },
 };
@@ -74,7 +74,7 @@ export const consulting = {
   },
   ko: {
     title: '컨설팅 문의',
-    description: 'AI 시스템, 클라우드 플랫폼, DevOps 컨설팅을 Kyle Jung에게 문의할 수 있습니다.',
+    description: 'AI 시스템, 클라우드 플랫폼, DevOps 컨설팅을 정구열에게 문의할 수 있습니다.',
     intro:
       'AI 시스템과 그 시스템이 돌아가는 클라우드 플랫폼에 대한 컨설팅을 맡습니다. 첫 통화는 30분 소개 미팅으로, 도움이 될 수 있는지 확인하는 자리입니다.',
     mailSubject: '컨설팅 문의',
@@ -117,7 +117,7 @@ export const contact = {
   },
   ko: {
     title: '연락처',
-    description: 'Kyle Jung에게 연락하는 방법.',
+    description: '정구열에게 연락하는 방법.',
     intro: '계약직과 프로젝트 단위 업무를 맡으며, 해외 이주도 가능합니다.',
     email: '이메일',
     linkedin: 'LinkedIn',
