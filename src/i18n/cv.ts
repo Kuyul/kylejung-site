@@ -114,7 +114,7 @@ export const cv: Record<'en' | 'ko', CvCopy> = {
   },
   ko: {
     title: '이력',
-    description: 'Kyle Jung의 이력: 프로필, 경력, 학력, 보유 기술, 취업 자격.',
+    description: '정구열의 이력: 프로필, 경력, 학력, 보유 기술, 취업 자격.',
     profileHeading: '프로필',
     profileHtml: [
       '소프트웨어와 클라우드 엔지니어링 분야에서 11년간 일했습니다. 2023년부터 Cliwant의 CTO이자 공동 창업자로 일하고 있습니다. Cliwant는 AWS 기반의 한국 B2B2G SaaS 기업으로, 조달·예산·입찰 인텔리전스로 기업의 공공 사업 수주를 돕습니다.',

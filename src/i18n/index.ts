@@ -2,6 +2,8 @@
 // Page copy is in the other files of this folder; case studies are in src/content/work/ (English)
 // and src/content/work-ko/ (Korean, same file names).
 
+import { SITE_TITLE } from '../config';
+
 export type Lang = 'en' | 'ko';
 
 export const LANGS: { code: Lang; label: string }[] = [
@@ -26,6 +28,8 @@ export function alternatesFor(path: string) {
 // Labels that appear on every page: menu, sidebar, header and shared components.
 export const ui = {
   en: {
+    // The owner's name as shown in the sidebar, the header and page titles.
+    siteName: SITE_TITLE,
     menu: {
       home: 'Home',
       work: 'Work',
@@ -42,6 +46,7 @@ export const ui = {
     areas: { AI: 'AI', Cloud: 'Cloud' },
   },
   ko: {
+    siteName: '정구열',
     menu: {
       home: '홈',
       work: '프로젝트',

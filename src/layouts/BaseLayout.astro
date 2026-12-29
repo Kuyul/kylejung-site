@@ -5,7 +5,8 @@ import Footer from "../components/Footer.astro";
 import SideBar from "../components/SideBar.astro";
 import { ViewTransitions } from "astro:transitions";
 
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_LANGUAGE, TRANSITION_API } from "../config";
+import { SITE_DESCRIPTION, SITE_LANGUAGE, TRANSITION_API } from "../config";
+import { ui, type Lang } from "../i18n";
 
 const {
   image,
@@ -19,7 +20,9 @@ const {
   // Translations of this page, itself included: [{ hreflang: 'en', href: '/page/' }, ...]
   alternates = [],
 } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+// The name follows the page language: "Kyle Jung" on English pages, "정구열" on Korean pages.
+const siteName = ui[lang as Lang].siteName;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
 ---
 
 <!doctype html>
@@ -32,7 +35,7 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <div class="bg-base-100 drawer lg:drawer-open">
       <input id="my-drawer" type="checkbox" class="drawer-toggle" />
       <div class="drawer-content bg-base-100">
-        <Header title={SITE_TITLE} lang={lang} />
+        <Header title={siteName} lang={lang} />
         <div class="md:flex md:justify-center">
           <main class="p-6 pt-10 w-full lg:max-w-[900px] max-w-[100vw]">
             <slot />
