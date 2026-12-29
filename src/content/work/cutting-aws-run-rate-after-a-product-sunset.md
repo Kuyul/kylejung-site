@@ -21,26 +21,22 @@ draft: false
 
 ## Problem
 
-In November 2026 Cliwant retired a product line. Several secondary stacks in the same AWS account were no longer needed. My job was to reduce the platform to what the remaining workloads need: the main SaaS API, the search cluster behind it and the nightly data pipelines that feed both.
+In November 2026 Cliwant retired a product line. Several secondary stacks in the same AWS account were no longer needed, and the platform was to be reduced to what the remaining workloads need: the main SaaS API, the search cluster behind it and the nightly data pipelines that feed both.
 
-Three conditions were fixed before I started. The API could not go down. The data pipelines stay as they are. The build server and the cluster-management server stay.
+Three conditions were fixed. The API could not go down. The data pipelines stay as they are. The build server and the cluster-management server stay.
 
 ## Measuring without a bill
 
-The first question was a simple one. What does the account cost?
+The first question was what the account costs. It could not be answered from billing data. The account is a linked account under an AWS reseller's payer account, and the payer does not allow linked accounts to use Cost Explorer. Every call failed with AccessDenied: cost and usage, reservation utilization and coverage, Savings Plans utilization, forecast. There was no Cost and Usage Report, no billing metric in CloudWatch, and Budgets belongs to the payer.
 
-I could not answer it from billing data. The account is a linked account under an AWS reseller's payer account, and the payer does not allow linked accounts to use Cost Explorer. Every call failed with AccessDenied: cost and usage, reservation utilization and coverage, Savings Plans utilization, forecast. There was no Cost and Usage Report, no billing metric in CloudWatch, and Budgets belongs to the payer.
-
-So I rebuilt the run-rate from the other side. If I could not see the bill, I could still count what was running and look up what it costs:
+I rebuilt the run-rate from the other side:
 
 1. Inventory from the service APIs: EC2, RDS, OpenSearch, EKS, load balancers, network interfaces with public addresses, EBS volumes and snapshots, ECR image sizes.
 2. Measured volumes from CloudWatch: S3 bytes per bucket and storage class, NAT gateway bytes, log ingestion.
 3. On-demand list prices for the region from the Pricing API, at 730 hours a month.
 4. Commitments read from the services themselves: `describe-reserved-db-instances`, the OpenSearch reserved instance API and `describe-savings-plans`.
 
-This matters for how you read the rest of the page. Every figure here is an estimated list-price run-rate. It leaves out tax, reseller discounts and credits, support, marketplace charges, data transfer and request fees. The ECR figure is an upper bound, because image sizes count shared layers more than once.
-
-The estimate can differ from the invoices by ten percent or more. It is good enough to rank and to compare before with after, and that is all I used it for.
+Every figure on this page is therefore an estimated list-price run-rate. It leaves out tax, reseller discounts and credits, support, marketplace charges, data transfer and request fees. The ECR figure is an upper bound, because image sizes count shared layers more than once. The estimate can differ from the invoices by ten percent or more. It is good enough to rank and to compare before with after, which is what it was used for.
 
 ## Where the money went
 
@@ -71,9 +67,7 @@ A first round of changes on 12 November was already in that number. Before it, t
 
 ## Plan and sequencing
 
-The second question was how much of the run-rate could move at all.
-
-The service APIs showed three commitments, all without upfront payment. In plain terms, they bill every hour until they end, whether the capacity is used or not.
+The second question was how much of the run-rate could move at all. The service APIs showed three commitments, all without upfront payment. That means they bill every hour until they end, whether the capacity is used or not.
 
 | Commitment | Covers | USD / month | Ends |
 |---|---|---:|---|
@@ -81,11 +75,11 @@ The service APIs showed three commitments, all without upfront payment. In plain
 | OpenSearch reserved instances | 6 data nodes, 3 masters, and 2 nodes nothing was using | 1,116 | Dec 2026 |
 | Compute Savings Plan | $0.50 an hour across EC2, Fargate and Lambda | 365 | Apr 2028 |
 
-With the reserved rates applied, about $2,535 of a $6,370 run-rate was fixed. I could not change that part, whatever I did. That split set the order of work.
+With the reserved rates applied, about $2,535 of a $6,370 run-rate was fixed. That split set the order of work.
 
 - **No commitment, no dependency: do first.** EKS extended support, retired stacks, idle load balancers and addresses.
 - **Database: change storage, not the instance.** The instance charge is fixed until October 2027. Multi-AZ bills storage in two zones, so storage is where the saving was.
-- **Search: wait for the expiry.** Shrinking the cluster in November would have saved nothing, and each configuration change is a blue/green deployment that runs double the nodes for hours. So I planned the right-size for the December expiry, not before it.
+- **Search: wait for the expiry.** Shrinking the cluster in November would have saved nothing, and each configuration change is a blue/green deployment that runs double the nodes for hours. The right-size was therefore planned for the December expiry, not before it.
 - **Compute: mind the floor.** The Savings Plan covers roughly the first $550 of on-demand EC2 a month. Running the batch node only at night looked like $205 at list price, but about $98 on the bill.
 
 <figure class="diagram">
@@ -101,35 +95,25 @@ With the reserved rates applied, about $2,535 of a $6,370 run-rate was fixed. I 
 
 The cluster started with four nodegroups and eight nodes: three m5.large, two m5.xlarge, two m5.2xlarge and one m7i.large.
 
-On 12 November I replaced them with three managed nodegroups on m8i instances with five nodes. I sized the batch group from 30 days of CloudWatch CPU. One of its two m5.2xlarge nodes averaged 5.8% with a median of 1.2%, and sat idle twelve hours a day.
+On 12 November they were replaced by three managed nodegroups on m8i instances with five nodes. The batch group was sized from 30 days of CloudWatch CPU. One of its two m5.2xlarge nodes averaged 5.8% with a median of 1.2%, and sat idle twelve hours a day. Memory was the binding constraint: one nightly job requests 24 Gi, with a measured peak of 22.6 GiB. Two 16 GiB nodes could not run it, so the group became a single m8i.2xlarge. That took the batch tier from $689 to $380 a month.
 
-CPU was not the limit, though. Memory was. One nightly job requests 24 Gi, with a measured peak of 22.6 GiB. Two 16 GiB nodes could not run it, so the group became a single m8i.2xlarge. That took the batch tier from $689 to $380 a month.
-
-On 18 November, after the retired workloads were gone, I merged the two service nodegroups into one group of two m8i.xlarge across two zones. I removed Karpenter in the same step. It had been unable to launch nodes for two months while reserving 2 CPU and 2 GiB. The cluster went from five nodes to three, and 76 probe samples taken during the move returned no errors.
+On 18 November, after the retired workloads were gone, the two service nodegroups were merged into one group of two m8i.xlarge across two zones. Karpenter was removed in the same step. It had been unable to launch nodes for two months while reserving 2 CPU and 2 GiB. The cluster went from five nodes to three, and 76 probe samples taken during the move returned no errors.
 
 ### Leaving EKS extended support
 
-Extended support is what AWS charges to keep running an old Kubernetes version. I upgraded the control plane from 1.33 to 1.37 on 18 November in four hops of five to seven minutes each. The add-ons and a rolling replacement of two nodegroups followed. That moved the cluster from $0.60 to $0.10 an hour.
-
-Did the API stay up? I probed it throughout: 524 samples, none failed.
+The control plane was upgraded from 1.33 to 1.37 on 18 November in four hops of five to seven minutes each, followed by the add-ons and a rolling replacement of two nodegroups. That moved the cluster from $0.60 to $0.10 an hour. The API was probed throughout: 524 samples, none failed.
 
 ### Database: Single-AZ now, storage shrink planned
 
-I converted the main database from Multi-AZ to Single-AZ on 12 November with `modify-db-instance --no-multi-az --apply-immediately`. It took four minutes. I probed the API every 30 seconds and checked its logs for database errors. There were none.
+The main database was converted from Multi-AZ to Single-AZ on 12 November with `modify-db-instance --no-multi-az --apply-immediately`. It took four minutes. The API was probed every 30 seconds and its logs checked for database errors. There were none.
 
-Storage of 8,000 GB and provisioned throughput had been billed in two zones, so this change took $2,187 down to $1,094.
+Storage of 8,000 GB and provisioned throughput had been billed in two zones, so this change took $2,187 down to $1,094. The trade-off was accepted knowingly: there is no automatic failover, and recovery is point-in-time restore from seven days of backups.
 
-It was not free, and I accepted the trade-off knowingly. There is no automatic failover, and recovery is point-in-time restore from seven days of backups.
-
-The next step is planned, not done. I want to shrink the volume from 8,000 to 6,000 GB and throughput from 1,000 to 500 MB/s with an RDS blue/green deployment, for about $310 a month.
-
-The plan pins the engine version and instance class on the green side. It creates green ahead of a weekend, because the copy takes hours to a day. It switches over on a weekend afternoon, outside the 00:00 to 10:00 pipeline window. The switchover pauses writes for about a minute. The unused half of the Multi-AZ reservation covers the green instance while both run.
+The next step is planned, not done: shrink the volume from 8,000 to 6,000 GB and throughput from 1,000 to 500 MB/s with an RDS blue/green deployment, for about $310 a month. The plan pins the engine version and instance class on the green side, creates green ahead of a weekend because the copy takes hours to a day, and switches over on a weekend afternoon, outside the 00:00 to 10:00 pipeline window. The switchover pauses writes for about a minute. The unused half of the Multi-AZ reservation covers the green instance while both run.
 
 ### Workload inventory: what was removed and what stayed
 
-Before removing anything, I needed to know what each workload was for and what it cost.
-
-I listed every Deployment, StatefulSet and CronJob with its requests, five days of measured CPU and memory from Prometheus, 14 days of load balancer request counts, and a share of node cost: the larger of CPU request times the price per vCPU and memory request times the price per GiB. I then classed each one as needed to serve, data pipeline, operations tool, separate product or dead.
+Every Deployment, StatefulSet and CronJob was listed with its requests, five days of measured CPU and memory from Prometheus, 14 days of load balancer request counts, and a share of node cost: the larger of CPU request times the price per vCPU and memory request times the price per GiB. Each one was then classed as needed to serve, data pipeline, operations tool, separate product or dead.
 
 Removed on 18 November:
 
@@ -141,14 +125,14 @@ Removed on 18 November:
 
 Kept: the remaining 33 CronJobs, most of them data pipelines, the build and management servers, and the VPN.
 
-I did not delete anything I could not bring back. Every deleted object has a restore manifest and a before-state export on file.
+Every deleted object has a restore manifest and a before-state export on file.
 
 ### Registry, snapshots, NAT and a second cloud
 
-- **ECR.** Only 6 of 46 repositories had a lifecycle policy. I first tagged images used by running workloads or named in a restore manifest with `keep-`. The policy keeps those, expires untagged images after a day and keeps the last ten per repository, or the last one for retired products. Each of 36 repositories went through a lifecycle preview. I applied the policy only where the preview contained no protected image.
-- **Snapshots.** I deleted superseded snapshots, a stopped host and its image.
-- **NAT.** This one went the wrong way. Moving the nodes into private subnets raised NAT traffic from about 16 to about 100 GB a day, which costs about $159 a month. The account had no VPC endpoints. An S3 gateway endpoint, which is free, is the planned fix.
-- **GCP.** On 15 December I cleaned up a leftover project: one VM that had run for over a year with no known owner, and a stopped VM whose 200 GB disk was still billed. I deleted both with their disks. A 48% rise in that bill looked like growing usage. It turned out to be credits shrinking.
+- **ECR.** Only 6 of 46 repositories had a lifecycle policy. Images used by running workloads or named in a restore manifest were tagged `keep-` first. The policy keeps those, expires untagged images after a day and keeps the last ten per repository, or the last one for retired products. Each of 36 repositories went through a lifecycle preview. The policy was applied only where the preview contained no protected image.
+- **Snapshots.** Superseded snapshots, a stopped host and its image were deleted.
+- **NAT.** Moving the nodes into private subnets raised NAT traffic from about 16 to about 100 GB a day, which costs about $159 a month. The account had no VPC endpoints. An S3 gateway endpoint, which is free, is the planned fix.
+- **GCP.** On 15 December a leftover project was cleaned up: one VM that had run for over a year with no known owner, and a stopped VM whose 200 GB disk was still billed. Both were deleted with their disks. A 48% rise in that bill turned out to be credits shrinking, not usage growing.
 
 <figure class="diagram">
   <div class="diagram__scroll">
@@ -159,10 +143,10 @@ I did not delete anything I could not bring back. Every deleted object has a res
 
 ## Problems and fixes
 
-- **Add-ons three minor versions behind.** kube-proxy, the VPC CNI and CoreDNS were still at their 1.30-era versions and blocked the upgrade. I brought them up to date first, the CNI one minor version at a time.
-- **A missing policy on the node role.** Newer VPC CNI versions call an EC2 API the shared node role did not allow, and the plugin crash-looped on the first upgraded node. I cordoned the node, attached the managed CNI policy and resumed the rollout. No traffic was affected.
-- **A single-replica database on the batch node.** Draining it restarted the identity provider's database for 61 seconds. I deliberately left the batch nodegroup one minor version behind, to be upgraded in a quiet window with the image pulled in advance.
-- **Metrics lost on every drain.** Prometheus stored data on an emptyDir, so each node replacement erased the history my sizing depended on. It now has a 20 GiB volume and 14 days of retention.
+- **Add-ons three minor versions behind.** kube-proxy, the VPC CNI and CoreDNS were still at their 1.30-era versions and blocked the upgrade. They were brought up to date first, the CNI one minor version at a time.
+- **A missing policy on the node role.** Newer VPC CNI versions call an EC2 API the shared node role did not allow, and the plugin crash-looped on the first upgraded node. The node was cordoned, the managed CNI policy attached and the rollout resumed. No traffic was affected.
+- **A single-replica database on the batch node.** Draining it restarted the identity provider's database for 61 seconds. The batch nodegroup was deliberately left one minor version behind, to be upgraded in a quiet window with the image pulled in advance.
+- **Metrics lost on every drain.** Prometheus stored data on an emptyDir, so each node replacement erased the history the sizing depended on. It now has a 20 GiB volume and 14 days of retention.
 - **A reservation that hides a saving.** After Single-AZ, half of the Multi-AZ reservation is unused. The instance line on the bill does not move. Only the storage line does.
 - **Deletes blocked by their own safeguards.** A backup vault lock, deletion protection on log groups and termination protection each had to be lifted first, in order.
 
@@ -182,7 +166,7 @@ I did not delete anything I could not bring back. Every deleted object has a res
 | Unattached Elastic IPs | 7 | 0 | −7 |
 | **Total** | **8,540** | **5,986** | **−2,554 (−30%)** |
 
-The components of the first round are rounded and sum to within $15 of its total. What remains after a removal is the cost of the snapshots I kept.
+The components of the first round are rounded and sum to within $15 of its total. What remains after a removal is the cost of the snapshots kept.
 
 <figure class="diagram">
   <div class="diagram__scroll">
