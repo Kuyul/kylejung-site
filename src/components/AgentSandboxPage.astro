@@ -6,6 +6,7 @@ import AgentSandboxDiagram from "./AgentSandboxDiagram.astro";
 import AgentSandboxIcon from "./AgentSandboxIcon.astro";
 import { agentSandbox, AGENT_SANDBOX_ALTERNATES, type Lang } from "../data/agent-sandbox";
 import { LINKEDIN_URL, WAITLIST_FORM_ACTION } from "../config";
+import { localePath } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -112,7 +113,7 @@ const t = agentSandbox[lang];
       </div>
     </div>
     <p class="mt-8 border-t border-base-300 pt-5">
-      {t.fit.contact.before}<a href="/contact/" class="link link-primary">{t.fit.contact.link}</a>{t.fit.contact.after}
+      {t.fit.contact.before}<a href={localePath(lang, "/contact/")} class="link link-primary">{t.fit.contact.link}</a>{t.fit.contact.after}
     </p>
   </section>
 
@@ -123,7 +124,7 @@ const t = agentSandbox[lang];
       <p class="text-lg">{t.builder.text[0]}</p>
       {t.builder.text.slice(1).map((p) => <p class="opacity-80 mt-3">{p}</p>)}
       <p class="mt-5">
-        <a href="/work/hardening-a-production-aws-account/" class="link link-primary" hreflang="en">{t.builder.link}</a>
+        <a href={localePath(lang, "/work/hardening-a-production-aws-account/")} class="link link-primary">{t.builder.link}</a>
       </p>
     </div>
   </section>

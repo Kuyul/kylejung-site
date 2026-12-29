@@ -8,8 +8,9 @@ const visible = (entry: { data: { draft: boolean } }) => !import.meta.env.PROD |
 export const WORK_AREAS = ['AI', 'Cloud'] as const;
 
 // Sorted by area (AI, then Cloud), then by `order` within the area.
-export async function getWork() {
-  return (await getCollection('work', visible)).sort(
+// 'ko' reads the translated case studies in src/content/work-ko/ (same slugs).
+export async function getWork(lang: 'en' | 'ko' = 'en') {
+  return (await getCollection(lang === 'ko' ? 'work-ko' : 'work', visible)).sort(
     (a, b) =>
       WORK_AREAS.indexOf(a.data.area) - WORK_AREAS.indexOf(b.data.area) || a.data.order - b.data.order
   );

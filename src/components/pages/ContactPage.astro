@@ -1,0 +1,58 @@
+---
+// Contact page, shared by /contact/ and /ko/contact/. Copy comes from src/i18n/pages.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../../config";
+import { alternatesFor, type Lang } from "../../i18n";
+import { contact } from "../../i18n/pages";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = contact[lang];
+
+// Both values come from src/config.ts. Only the non-empty ones are shown.
+const hasContact = CONTACT_EMAIL !== "" || LINKEDIN_URL !== "";
+---
+
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  sideBarActiveItemID="contact"
+  lang={lang}
+  alternates={alternatesFor("/contact/")}
+>
+  <div class="mb-5">
+    <h1 class="text-3xl w-full font-bold">{t.title}</h1>
+  </div>
+
+  <p class="text-lg mb-6">{t.intro}</p>
+
+  {
+    hasContact ? (
+      <ul class="grid gap-3 text-lg">
+        {CONTACT_EMAIL !== "" && (
+          <li>
+            <span class="font-bold mr-2">{t.email}</span>
+            <a class="link link-primary" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+          </li>
+        )}
+        {LINKEDIN_URL !== "" && (
+          <li>
+            <span class="font-bold mr-2">{t.linkedin}</span>
+            <a class="link link-primary" href={LINKEDIN_URL} rel="me noopener">
+              {t.profile}
+            </a>
+          </li>
+        )}
+      </ul>
+    ) : (
+      <div class="cafe-card w-full p-5 min-w-full">
+        <p>{t.comingSoon}</p>
+      </div>
+    )
+  }
+</BaseLayout>

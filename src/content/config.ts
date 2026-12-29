@@ -41,9 +41,12 @@ export type WorkSchema = z.infer<typeof workSchema>;
 export type WritingSchema = z.infer<typeof writingSchema>;
 
 const workCollection = defineCollection({ type: 'content', schema: workSchema });
+// Korean translations of the case studies: src/content/work-ko/*.md, same file names as work/.
+const workKoCollection = defineCollection({ type: 'content', schema: workSchema });
 const writingCollection = defineCollection({ type: 'content', schema: writingSchema });
 
 export const collections = {
     'work': workCollection,
+    'work-ko': workKoCollection,
     'writing': writingCollection,
 }

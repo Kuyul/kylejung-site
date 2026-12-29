@@ -1,0 +1,68 @@
+---
+// Consulting page, shared by /consulting/ and /ko/consulting/. Copy comes from src/i18n/pages.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "../../config";
+import { alternatesFor, type Lang } from "../../i18n";
+import { consulting } from "../../i18n/pages";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = consulting[lang];
+
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.mailSubject)}`;
+---
+
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  sideBarActiveItemID="consulting"
+  lang={lang}
+  alternates={alternatesFor("/consulting/")}
+>
+  <div class="mb-8">
+    <h1 class="text-3xl w-full font-bold">{t.title}</h1>
+    <p class="text-lg py-2">{t.intro}</p>
+    <div class="mt-4">
+      {
+        CONTACT_EMAIL !== "" && (
+          <a class="btn btn-primary" href={mailto}>
+            {t.emailButton}
+          </a>
+        )
+      }
+      {
+        LINKEDIN_URL !== "" && (
+          <a class="btn btn-outline ml-3" href={LINKEDIN_URL} rel="me noopener">
+            {t.linkedinButton}
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.topicsHeading}</h2>
+  </div>
+  <div class="grid gap-4 md:grid-cols-3 mb-10">
+    {
+      t.topics.map((topic) => (
+        <div class="cafe-card p-5">
+          <h3 class="text-lg font-bold mb-2">{topic.title}</h3>
+          <p>{topic.text}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.stepsHeading}</h2>
+  </div>
+  <ol class="list-decimal mx-6 grid gap-2 text-lg mb-10">
+    {t.steps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <p set:html={t.examplesHtml} />
+</BaseLayout>

@@ -1,0 +1,87 @@
+---
+// CV page, shared by /cv/ and /ko/cv/. Copy comes from src/i18n/cv.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TimeLineElement from "../cv/TimeLine.astro";
+import { alternatesFor, type Lang } from "../../i18n";
+import { cv } from "../../i18n/cv";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = cv[lang];
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  sideBarActiveItemID="cv"
+  lang={lang}
+  alternates={alternatesFor("/cv/")}
+>
+  <div class="mb-5">
+    <h1 class="text-3xl w-full font-bold">{t.profileHeading}</h1>
+  </div>
+
+  <div class="mb-10 grid gap-3">
+    {t.profileHtml.map((paragraph) => <p set:html={paragraph} />)}
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2 mb-10">
+    <div class="cafe-card p-5">
+      <h2 class="font-bold mb-1">{t.workRightsHeading}</h2>
+      <p>{t.workRights}</p>
+    </div>
+    <div class="cafe-card p-5">
+      <h2 class="font-bold mb-1">{t.takeOnHeading}</h2>
+      <ul class="list-disc ml-5">
+        {t.takeOn.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.experienceHeading}</h2>
+  </div>
+
+  <div class="time-line-container mb-10">
+    {
+      t.experience.map((job) => (
+        <TimeLineElement title={job.title} subtitle={job.subtitle}>
+          <p>{job.text}</p>
+          {job.bullets && (
+            <ul class="list-disc ml-5 mt-2 grid gap-1">
+              {job.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+        </TimeLineElement>
+      ))
+    }
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.educationHeading}</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    {t.education.map((item) => <TimeLineElement title={item.title} subtitle={item.subtitle} />)}
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.communityHeading}</h2>
+  </div>
+
+  <div class="time-line-container grid gap-4 mb-10">
+    {t.community.map((item) => <TimeLineElement title={item.title} subtitle={item.subtitle} />)}
+  </div>
+
+  <div class="mb-5">
+    <h2 class="text-3xl w-full font-bold">{t.skillsHeading}</h2>
+  </div>
+
+  <ul class="list-disc md:columns-2 columns-1 mx-6">
+    {t.skills.map((item) => <li>{item}</li>)}
+  </ul>
+</BaseLayout>

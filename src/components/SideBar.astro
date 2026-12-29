@@ -2,16 +2,18 @@
 import SideBarFooter from "./SideBarFooter.astro";
 import SideBarMenu from "./SideBarMenu.astro";
 import CoffeeCup from "./CoffeeCup.astro";
+import LanguageToggle from "./LanguageToggle.astro";
 import { AUTHOR, PROFILE_IMAGE, SITE_LANGUAGE } from "../config";
-const { sideBarActiveItemID } = Astro.props;
+import { localePath } from "../i18n";
+const { sideBarActiveItemID, lang = SITE_LANGUAGE, alternates = [] } = Astro.props;
 ---
 
-<!-- The sidebar is always in the site's language, also on translated pages (/ko/...). -->
-<div class="drawer-side z-40" lang={SITE_LANGUAGE}>
+<!-- The sidebar follows the page language: menu labels and links stay inside /ko/ on Korean pages. -->
+<div class="drawer-side z-40" lang={lang}>
   <label for="my-drawer" class="drawer-overlay"></label>
   <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col border-r border-base-300">
     <div class="w-fit mx-auto mt-6 mb-5">
-      <a href="/" class="block">
+      <a href={localePath(lang, "/")} class="block">
         <div class="avatar transition ease-in-out block m-auto">
           <div class="w-[7.5rem] rounded-full border border-base-300">
             <!-- The picture path is PROFILE_IMAGE in src/config.ts. -->
@@ -27,8 +29,9 @@ const { sideBarActiveItemID } = Astro.props;
           <div class="cafe-wordmark__domain mt-1">kylejungai.com</div>
         </div>
       </a>
+      <LanguageToggle lang={lang} alternates={alternates} />
     </div>
-    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
-    <SideBarFooter />
+    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} lang={lang} />
+    <SideBarFooter lang={lang} />
   </aside>
 </div>

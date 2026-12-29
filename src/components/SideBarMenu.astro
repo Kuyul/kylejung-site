@@ -1,16 +1,21 @@
 ---
-const { sideBarActiveItemID } = Astro.props;
+import { SITE_LANGUAGE } from "../config";
+import { localePath, ui, type Lang } from "../i18n";
+
+const { sideBarActiveItemID, lang = SITE_LANGUAGE } = Astro.props;
+const t = ui[lang as Lang].menu;
+const to = (path: string) => localePath(lang, path);
 const activeClass = "bg-base-300 text-primary font-semibold";
 
 const items = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "work", label: "Work", href: "/work/" },
+  { id: "home", label: t.home, href: to("/") },
+  { id: "work", label: t.work, href: to("/work/") },
   // Consulting offer. Turned off for now: see "Turning on consulting" in README.md.
   // { id: "services", label: "Services", href: "/services/" },
   // { id: "writing", label: "Writing", href: "/writing/" },
-  { id: "cv", label: "CV", href: "/cv/" },
-  { id: "consulting", label: "Book a consultation", href: "/consulting/" },
-  { id: "contact", label: "Contact", href: "/contact/" },
+  { id: "cv", label: t.cv, href: to("/cv/") },
+  { id: "consulting", label: t.consulting, href: to("/consulting/") },
+  { id: "contact", label: t.contact, href: to("/contact/") },
 ];
 ---
 

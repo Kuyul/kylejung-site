@@ -1,0 +1,61 @@
+---
+// EN / 한국어 switch, shown in the sidebar under the wordmark. The current language is
+// marked; the other one links to the same page in that language, taken from the page's
+// `alternates`. A page without a translation links to the other language's home page.
+import { LANGS, localePath, ui, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  alternates?: { hreflang: string; href: string }[];
+}
+const { lang, alternates = [] } = Astro.props;
+const hrefFor = (code: Lang) => alternates.find((a) => a.hreflang === code)?.href ?? localePath(code, "/");
+---
+
+<nav class="lang-toggle" aria-label={ui[lang].languageSwitch}>
+  {
+    LANGS.map((option, i) => (
+      <>
+        {i > 0 && <span class="lang-toggle__sep" aria-hidden="true">/</span>}
+        {option.code === lang ? (
+          <span class="lang-toggle__item lang-toggle__item--current" lang={option.code} aria-current="true">
+            {option.label}
+          </span>
+        ) : (
+          <a class="lang-toggle__item" href={hrefFor(option.code)} lang={option.code} hreflang={option.code}>
+            {option.label}
+          </a>
+        )}
+      </>
+    ))
+  }
+</nav>
+
+<style>
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.5rem;
+  }
+  .lang-toggle__item {
+    padding: 0 0.25rem;
+    opacity: 0.7;
+  }
+  a.lang-toggle__item:hover,
+  a.lang-toggle__item:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .lang-toggle__item--current {
+    opacity: 1;
+    font-weight: 700;
+    color: oklch(var(--p));
+  }
+  .lang-toggle__sep {
+    opacity: 0.35;
+  }
+</style>

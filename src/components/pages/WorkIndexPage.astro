@@ -1,0 +1,60 @@
+---
+// Case-study list, shared by /work/ and /ko/work/. Copy comes from src/i18n/pages.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HorizontalCard from "../HorizontalCard.astro";
+import { getWork, WORK_AREAS } from "../../lib/content";
+import { alternatesFor, localePath, ui, type Lang } from "../../i18n";
+import { workIndex } from "../../i18n/pages";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = workIndex[lang];
+const common = ui[lang];
+
+const work = await getWork(lang);
+// One group per area, in the order AI then Cloud. An area with no visible entry is left out.
+const groups = WORK_AREAS.map((area) => ({
+  area,
+  entries: work.filter((entry) => entry.data.area === area),
+})).filter((group) => group.entries.length > 0);
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  sideBarActiveItemID="work"
+  lang={lang}
+  alternates={alternatesFor("/work/")}
+>
+  <div class="mb-5">
+    <h1 class="text-3xl w-full font-bold">{t.title}</h1>
+    <p class="text-lg py-2">{t.intro}</p>
+  </div>
+
+  {
+    groups.map((group) => (
+      <section class="mb-10" aria-labelledby={`area-${group.area.toLowerCase()}`}>
+        <h2 id={`area-${group.area.toLowerCase()}`} class="text-2xl w-full font-bold mt-8 mb-1">
+          {common.areas[group.area]}
+        </h2>
+        {group.entries.map((entry) => (
+          <HorizontalCard
+            title={entry.data.title}
+            desc={entry.data.summary}
+            url={localePath(lang, `/work/${entry.slug}/`)}
+            area={common.areas[entry.data.area]}
+            metric={entry.data.metric}
+            metricLabel={entry.data.metricLabel}
+            cover={entry.data.cover}
+            coverAlt={entry.data.coverAlt}
+            tags={entry.data.stack}
+            draft={entry.data.draft}
+            draftLabel={common.draft}
+          />
+        ))}
+      </section>
+    ))
+  }
+</BaseLayout>

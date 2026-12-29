@@ -1,0 +1,20 @@
+---
+import WorkEntryPage from "../../../components/pages/WorkEntryPage.astro";
+import { getWork } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const work = await getWork("ko");
+  return work.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: {
+      entry,
+      prev: i > 0 ? work[i - 1] : undefined,
+      next: i < work.length - 1 ? work[i + 1] : undefined,
+    },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+---
+
+<WorkEntryPage lang="ko" entry={entry} prev={prev} next={next} />
