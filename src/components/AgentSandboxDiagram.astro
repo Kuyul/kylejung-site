@@ -1,0 +1,236 @@
+---
+// Schematic: your own machine on one side, the sandbox on the other, and the four
+// controls sitting on the sandbox boundary. Two inline SVG layouts share the same
+// labels: side by side on wider screens, stacked on phones so the text stays readable.
+// Colors come from the daisyUI theme variables, so the drawing follows the
+// light and dark themes.
+interface Props {
+  alt: string;
+  yours: string[];
+  sandbox: string;
+  agent: string;
+  tools: string;
+  controls: string[];
+}
+const { alt, yours, sandbox, agent, tools, controls } = Astro.props;
+
+// 24px line glyphs for the "yours" group: laptop, file, account.
+const glyphs = [
+  '<rect x="5" y="6" width="14" height="9.5" rx="1"/><path d="M3 18.5h18"/>',
+  '<path d="M6.5 3h8L19 7.5V21H6.5V3Z"/><path d="M14.5 3v4.5H19"/>',
+  '<circle cx="12" cy="9" r="3.25"/><path d="M5.5 19.5c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/>',
+];
+---
+
+<figure class="sbx" role="img" aria-label={alt}>
+  <!-- Side by side -->
+  <svg class="sbx-wide" viewBox="0 0 440 300" aria-hidden="true">
+    <rect class="box" x="6" y="46" width="128" height="212" rx="8"></rect>
+    {yours.map((line, i) => <text class="t-own" x="70" y={73 + i * 16} text-anchor="middle">{line}</text>)}
+    {
+      glyphs.map((g, i) => (
+        <g transform={`translate(52 ${106 + i * 46})`}>
+          <rect class="tile" width="36" height="36" rx="6" />
+          <g class="glyph" transform="translate(6 6)" set:html={g} />
+        </g>
+      ))
+    }
+
+    <!-- The only path out of the sandbox stops short of your side. -->
+    <path class="stub" d="M176 152H160"></path>
+    <path class="block" d="M144 145l12 14M156 145l-12 14"></path>
+
+    <rect class="zone" x="176" y="24" width="258" height="252" rx="10"></rect>
+    <text class="t-zone" x="196" y="68">{sandbox}</text>
+    <rect class="box" x="196" y="84" width="218" height="50" rx="6"></rect>
+    <text class="t-node" x="212" y="114">{agent}</text>
+    <path class="wire" d="M220 134v30"></path>
+    <path class="wire" d="M215.5 158.5l4.5 4.5 4.5-4.5"></path>
+    <rect class="box" x="196" y="164" width="218" height="50" rx="6"></rect>
+    <text class="t-node" x="212" y="194">{tools}</text>
+
+    {
+      controls.slice(0, 4).map((c, i) => {
+        const x = i % 2 === 0 ? 186 : 308;
+        const y = i < 2 ? 11 : 263;
+        return (
+          <g>
+            <rect class="chip" x={x} y={y} width="116" height="26" rx="6" />
+            <text class="t-chip" x={x + 58} y={y + 17} text-anchor="middle">
+              {c}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+
+  <!-- Stacked -->
+  <svg class="sbx-narrow" viewBox="0 0 320 404" aria-hidden="true">
+    <rect class="box" x="6" y="6" width="308" height="100" rx="8"></rect>
+    <text class="t-own" x="160" y="34" text-anchor="middle">{yours.join(" ")}</text>
+    {
+      glyphs.map((g, i) => (
+        <g transform={`translate(${96 + i * 46} 52)`}>
+          <rect class="tile" width="36" height="36" rx="6" />
+          <g class="glyph" transform="translate(6 6)" set:html={g} />
+        </g>
+      ))
+    }
+
+    <path class="stub" d="M160 158v-18"></path>
+    <path class="block" d="M153 122l14 12M167 122l-14 12"></path>
+
+    <rect class="zone" x="6" y="158" width="308" height="226" rx="10"></rect>
+    <text class="t-zone" x="24" y="200">{sandbox}</text>
+    <rect class="box" x="24" y="214" width="272" height="48" rx="6"></rect>
+    <text class="t-node" x="40" y="243">{agent}</text>
+    <path class="wire" d="M48 262v28"></path>
+    <path class="wire" d="M43.5 284.5l4.5 4.5 4.5-4.5"></path>
+    <rect class="box" x="24" y="290" width="272" height="48" rx="6"></rect>
+    <text class="t-node" x="40" y="319">{tools}</text>
+
+    {
+      controls.slice(0, 4).map((c, i) => {
+        const x = i % 2 === 0 ? 22 : 170;
+        const y = i < 2 ? 144 : 370;
+        return (
+          <g>
+            <rect class="chip" x={x} y={y} width="128" height="28" rx="6" />
+            <text class="t-chip" x={x + 64} y={y + 18.5} text-anchor="middle">
+              {c}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+</figure>
+
+<style>
+  .sbx {
+    max-width: 34rem;
+    margin: 0;
+    padding: 0.9rem;
+    border: 1px solid oklch(var(--b3));
+    border-radius: 0.5rem;
+    background-color: oklch(var(--b2));
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sbx-wide {
+    display: none;
+  }
+  @media (min-width: 30rem) {
+    .sbx {
+      padding: 1.25rem;
+    }
+    .sbx-wide {
+      display: block;
+    }
+    .sbx-narrow {
+      display: none;
+    }
+  }
+
+  .box {
+    fill: oklch(var(--b1));
+    stroke: oklch(var(--bc) / 0.3);
+  }
+  .tile {
+    fill: oklch(var(--b2));
+    stroke: oklch(var(--bc) / 0.3);
+  }
+  .glyph {
+    fill: none;
+    stroke: oklch(var(--bc) / 0.75);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .zone {
+    fill: oklch(var(--a) / 0.1);
+    stroke: oklch(var(--a));
+    stroke-width: 1.5;
+  }
+  .wire {
+    fill: none;
+    stroke: oklch(var(--bc) / 0.7);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .stub {
+    fill: none;
+    stroke: oklch(var(--bc) / 0.7);
+    stroke-dasharray: 3 3;
+  }
+  .block {
+    fill: none;
+    stroke: oklch(var(--er));
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  .chip {
+    fill: oklch(var(--b1));
+    stroke: oklch(var(--a));
+  }
+
+  text {
+    font-family: var(--cafe-sans);
+    fill: oklch(var(--bc));
+  }
+  .t-own {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .t-node {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .t-zone {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    fill: oklch(var(--a));
+  }
+  .t-chip {
+    font-size: 11px;
+    font-weight: 600;
+    fill: oklch(var(--a));
+  }
+  .sbx-narrow .t-own {
+    font-size: 14px;
+  }
+  .sbx-narrow .t-node {
+    font-size: 15px;
+  }
+  .sbx-narrow .t-zone,
+  .sbx-narrow .t-chip {
+    font-size: 12px;
+  }
+
+  :lang(ko) :is(.t-zone, .t-chip) {
+    letter-spacing: 0.02em;
+  }
+  :lang(ko) .t-chip {
+    font-size: 12px;
+  }
+  :lang(ko) .t-zone {
+    font-size: 12.5px;
+  }
+  :lang(ko) .t-own {
+    font-size: 12.5px;
+  }
+  :lang(ko) .sbx-narrow :is(.t-zone, .t-chip) {
+    font-size: 13.5px;
+  }
+  :lang(ko) .sbx-narrow .t-own {
+    font-size: 15px;
+  }
+</style>

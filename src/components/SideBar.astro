@@ -2,11 +2,12 @@
 import SideBarFooter from "./SideBarFooter.astro";
 import SideBarMenu from "./SideBarMenu.astro";
 import CoffeeCup from "./CoffeeCup.astro";
-import { AUTHOR, PROFILE_IMAGE } from "../config";
+import { AUTHOR, PROFILE_IMAGE, SITE_LANGUAGE } from "../config";
 const { sideBarActiveItemID } = Astro.props;
 ---
 
-<div class="drawer-side z-40">
+<!-- The sidebar is always in the site's language, also on translated pages (/ko/...). -->
+<div class="drawer-side z-40" lang={SITE_LANGUAGE}>
   <label for="my-drawer" class="drawer-overlay"></label>
   <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col border-r border-base-300">
     <div class="w-fit mx-auto mt-6 mb-5">
@@ -23,7 +24,7 @@ const { sideBarActiveItemID } = Astro.props;
             <CoffeeCup class="text-accent shrink-0" size={26} />
             <span class="font-display text-2xl font-semibold leading-tight">{AUTHOR}</span>
           </div>
-          <div class="cafe-wordmark__domain mt-1">kyle.cafe</div>
+          <div class="cafe-wordmark__domain mt-1">kylejungai.com</div>
         </div>
       </a>
     </div>

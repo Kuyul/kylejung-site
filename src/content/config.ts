@@ -17,6 +17,9 @@ const workSchema = z.object({
     // case study's architecture diagram. coverAlt describes it for screen readers.
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    // Group on /work/ and the home page: "AI" is listed first, then "Cloud".
+    // Within a group, entries are ordered by `order`.
+    area: z.enum(['AI', 'Cloud']),
     order: z.number(),
     draft: z.boolean().default(false),
 });

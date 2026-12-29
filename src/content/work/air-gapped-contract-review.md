@@ -10,8 +10,9 @@ stack:
   - Air-gapped network
 metric: "20h → 2h"
 metricLabel: review time per contract
-cover: /work/air-gapped-contract-review/architecture.svg
-coverAlt: Data flow diagram of the contract review pipeline inside an air-gapped network
+cover: /work/air-gapped-contract-review/photo-onsite-2.webp
+coverAlt: Four people standing in front of a curved display wall in the client's lobby
+area: AI
 order: 1
 draft: false
 ---
@@ -67,6 +68,14 @@ Before the project, review meant people reading the package against a checklist 
 
 The work was done with a delivery partner. I led development on our side.
 
+<figure class="photo-pair">
+  <div class="photo-pair__grid">
+    <a href="/work/air-gapped-contract-review/photo-onsite-1.webp"><img src="/work/air-gapped-contract-review/photo-onsite-1.webp" alt="Five people standing in the lobby of the client's office, in front of the company sign" loading="lazy" /></a>
+    <a href="/work/air-gapped-contract-review/photo-onsite-2.webp"><img src="/work/air-gapped-contract-review/photo-onsite-2.webp" alt="Four people standing in front of a curved display wall in the client's lobby" loading="lazy" /></a>
+  </div>
+  <figcaption>On site at the client's office during the project.</figcaption>
+</figure>
+
 ### Timeline
 
 <figure class="diagram">
@@ -107,6 +116,11 @@ Client reviewers checked results in rounds: a first review by several people, th
 The proof-of-concept pipeline retrieved passages by embedding similarity only, and at the first review it found 66% of the answer set.
 
 We replaced the single retriever with five that run side by side for every item: a keyword search over the per-item term dictionaries, BM25, TF-IDF, a combined BM25 and TF-IDF score, and the original vector search. Each returns its top 20 passages. The results are merged, ranked by score and deduplicated. The cost is volume: far more candidate passages reach the LLM, which is what made the precision problem below.
+
+<figure class="photo">
+  <a href="/work/air-gapped-contract-review/photo-whiteboard.webp"><img src="/work/air-gapped-contract-review/photo-whiteboard.webp" alt="One person at a whiteboard covered in keyword-frequency formulas and a numbered task list, with two others seated and listening" loading="lazy" /></a>
+  <figcaption>A whiteboard session on the keyword side of retrieval: scoring terms per checklist item and cleaning the term lists.</figcaption>
+</figure>
 
 <figure class="diagram">
   <div class="diagram__scroll">
@@ -169,6 +183,11 @@ One reviewer accepted a passage that only gave background. Another accepted only
 ## Quality checks and acceptance
 
 The acceptance figure was the share of answer-set passages found, per document, with a target of at least 95%. Five documents were scored: 98%, 97%, 95%, 97% and 96.5%. The answer sets were the client's own, corrected through the review rounds described above.
+
+<figure class="photo">
+  <a href="/work/air-gapped-contract-review/photo-review-session.webp"><img src="/work/air-gapped-contract-review/photo-review-session.webp" alt="Six people around a meeting table with a monitor at one end, talking and laughing" loading="lazy" /></a>
+  <figcaption>A working session with the client's team.</figcaption>
+</figure>
 
 The review app was built around how the client reviews. The left pane shows the detail of the item under review in place of the PDF, a filter shows only items not yet reviewed, results can be narrowed by the model's relevance grade, and a finished review exports to a spreadsheet.
 

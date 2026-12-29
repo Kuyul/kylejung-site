@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 486" width="960" height="486" role="img" font-family="Inter, system-ui, sans-serif">
+<title>Commitments and sequencing</title>
+<desc>Timeline from November 2026 to April 2028 showing three commitments: OpenSearch reserved instances ending December 2026, the RDS reserved instance ending October 2027 and a compute savings plan ending April 2028, with the actions sequenced against them.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E6B6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A4A3C"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6777"/></marker></defs>
+<rect width="960" height="486" fill="#FFFFFF"/>
+<text x="32" y="44" font-size="20" font-weight="650" fill="#0F1B2D" text-anchor="start">Commitments against the actions</text>
+<text x="32" y="70" font-size="15" font-weight="400" fill="#5B6777" text-anchor="start">A no-upfront reservation bills every hour until it ends, used or not. Actions were ordered around that.</text>
+<line x1="250.0" y1="100" x2="250.0" y2="420" stroke="#C5CDD8" stroke-width="1"/>
+<text x="250.0" y="96" font-size="14" font-weight="400" fill="#5B6777" text-anchor="middle">Nov 2026</text>
+<line x1="547.7" y1="100" x2="547.7" y2="420" stroke="#C5CDD8" stroke-width="1"/>
+<text x="547.7" y="96" font-size="14" font-weight="400" fill="#5B6777" text-anchor="middle">Jul 2027</text>
+<line x1="659.4" y1="100" x2="659.4" y2="420" stroke="#C5CDD8" stroke-width="1"/>
+<text x="659.4" y="96" font-size="14" font-weight="400" fill="#5B6777" text-anchor="middle">Oct 2027</text>
+<line x1="771.1" y1="100" x2="771.1" y2="420" stroke="#C5CDD8" stroke-width="1"/>
+<text x="771.1" y="96" font-size="14" font-weight="400" fill="#5B6777" text-anchor="middle">Jan 2028</text>
+<line x1="901.3" y1="100" x2="901.3" y2="420" stroke="#C5CDD8" stroke-width="1"/>
+<text x="901.3" y="96" font-size="14" font-weight="400" fill="#5B6777" text-anchor="middle">Apr 2028</text>
+<text x="32" y="138" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">OpenSearch reservations</text>
+<text x="32" y="158" font-size="14" font-weight="400" fill="#5B6777" text-anchor="start">$1,116 / month</text>
+<rect x="250.0" y="124" width="55.8" height="30" rx="4" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="313.8" y="145" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start">Ends Dec 2026</text>
+<text x="32" y="200" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">RDS reservation (Multi-AZ)</text>
+<text x="32" y="220" font-size="14" font-weight="400" fill="#5B6777" text-anchor="start">$1,054 / month</text>
+<rect x="250.0" y="186" width="409.4" height="30" rx="4" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="649.4" y="207" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="end">Ends Oct 2027</text>
+<text x="32" y="262" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">Compute savings plan</text>
+<text x="32" y="282" font-size="14" font-weight="400" fill="#5B6777" text-anchor="start">$365 / month</text>
+<rect x="250.0" y="248" width="651.3" height="30" rx="4" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="891.3" y="269" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="end">Ends Apr 2028</text>
+<line x1="32" y1="308" x2="928" y2="308" stroke="#C5CDD8" stroke-width="1"/>
+<rect x="32" y="326" width="14" height="14" rx="3" fill="#0E6B6B" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="56" y="339" font-size="15" font-weight="600" fill="#0E6B6B" text-anchor="start">Done, Nov 2026</text>
+<text x="290" y="339" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">No commitment involved: EKS standard support, retired stacks, load balancers, IPs.</text>
+<text x="290" y="358" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Database to Single-AZ: storage halves, the reserved instance charge stays.</text>
+<rect x="32" y="374" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="56" y="387" font-size="15" font-weight="600" fill="#0E6B6B" text-anchor="start">Planned at Dec 2026 expiry</text>
+<text x="290" y="387" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Search cluster 9 → 3 nodes. Shrinking earlier would have saved nothing.</text>
+<rect x="32" y="408" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="56" y="421" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">Open until Oct 2027</text>
+<text x="290" y="421" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Database instance class stays as reserved. Storage shrink does not depend on it.</text>
+<rect x="32" y="442" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="56" y="455" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">Floor until Apr 2028</text>
+<text x="290" y="455" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">EC2 cuts stop paying off once usage falls below the savings plan.</text>
+</svg>

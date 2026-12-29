@@ -1,6 +1,6 @@
 ---
 title: AI tender analysis platform for a life-sciences company
-summary: The client saw 45.5% more bid revenue and 32% higher productivity, on a platform that runs in its own corporate AWS environment.
+summary: The client saw 45.5% more bid revenue and 32% higher productivity, on a platform that runs in its own corporate AWS environment. It won first place in the client's internal AI project competition.
 role: Led development as CTO of Cliwant
 period: Jan to Jul 2025
 stack:
@@ -11,8 +11,9 @@ stack:
   - SAML SSO
 metric: "+45.5%"
 metricLabel: client bid revenue
-cover: /work/ai-tender-analysis-platform/architecture.svg
-coverAlt: Component diagram of the tender analysis platform inside the client's AWS environment
+cover: /work/ai-tender-analysis-platform/photo-demo-2.webp
+coverAlt: A presenter pointing at the tender analysis platform on a monitor for two onlookers at a demo booth
+area: AI
 order: 2
 draft: false
 ---
@@ -148,10 +149,20 @@ Unit and integration test scenarios and their results were part of the deliverab
 
 ## Result
 
+<p class="award-callout"><strong>First place.</strong> The project won first place in the client's internal AI project competition.</p>
+
 Client results:
 
 - Bid revenue up 45.5%.
 - Productivity up 32%.
+
+<figure class="photo-pair">
+  <div class="photo-pair__grid">
+    <a href="/work/ai-tender-analysis-platform/photo-demo-1.webp"><img src="/work/ai-tender-analysis-platform/photo-demo-1.webp" alt="A presenter seated at a monitor explaining the platform to three people gathered around" loading="lazy" /></a>
+    <a href="/work/ai-tender-analysis-platform/photo-demo-2.webp"><img src="/work/ai-tender-analysis-platform/photo-demo-2.webp" alt="A presenter pointing at the platform on a monitor for two onlookers, with other demo booths in the background" loading="lazy" /></a>
+  </div>
+  <figcaption>The platform being demonstrated to the client's staff.</figcaption>
+</figure>
 
 The platform went live on 2 June 2025 and has stayed in operation since, with the operations work described above. Handover included the requirements, interface, table and program design documents, test scenarios and results, an implementation plan, and operator and user manuals.
 

@@ -1,14 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HorizontalCard from "../../components/HorizontalCard.astro";
-import { getWork } from "../../lib/content";
+import { getWork, WORK_AREAS } from "../../lib/content";
 
 const work = await getWork();
+// One group per area, in the order AI then Cloud. An area with no visible entry is left out.
+const groups = WORK_AREAS.map((area) => ({
+  area,
+  entries: work.filter((entry) => entry.data.area === area),
+})).filter((group) => group.entries.length > 0);
 ---
 
 <BaseLayout
   title="Work"
-  description="Case studies from Kyle Jung's work on enterprise AI systems, AWS security and data platforms."
+  description="Case studies from Kyle Jung's work on enterprise AI systems and the AWS platforms they run on."
   sideBarActiveItemID="work"
 >
   <div class="mb-5">
@@ -19,20 +24,26 @@ const work = await getWork();
   </div>
 
   {
-    work.map((entry, i) => (
-      <>
-        <HorizontalCard
-          title={entry.data.title}
-          desc={entry.data.summary}
-          url={`/work/${entry.slug}/`}
-          metric={entry.data.metric}
-          metricLabel={entry.data.metricLabel}
-          cover={entry.data.cover}
-          coverAlt={entry.data.coverAlt}
-          tags={entry.data.stack}
-          draft={entry.data.draft}
-        />
-      </>
+    groups.map((group) => (
+      <section class="mb-10" aria-labelledby={`area-${group.area.toLowerCase()}`}>
+        <h2 id={`area-${group.area.toLowerCase()}`} class="text-2xl w-full font-bold mt-8 mb-1">
+          {group.area}
+        </h2>
+        {group.entries.map((entry) => (
+          <HorizontalCard
+            title={entry.data.title}
+            desc={entry.data.summary}
+            url={`/work/${entry.slug}/`}
+            area={entry.data.area}
+            metric={entry.data.metric}
+            metricLabel={entry.data.metricLabel}
+            cover={entry.data.cover}
+            coverAlt={entry.data.coverAlt}
+            tags={entry.data.stack}
+            draft={entry.data.draft}
+          />
+        ))}
+      </section>
     ))
   }
 </BaseLayout>

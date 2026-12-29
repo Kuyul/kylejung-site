@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" font-family="Inter, system-ui, sans-serif">
+<title>VPN sign-in flow</title>
+<desc>Sequence of a VPN sign-in: the VPN client opens a browser, the engineer signs in to the identity provider with a personal account, the identity provider returns a signed SAML assertion with email and group, the browser posts it to the client on the loopback address, the client presents it to the Client VPN endpoint, which validates the signature, applies the group authorization rule, opens the tunnel to the private network and logs the connection.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E6B6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A4A3C"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6777"/></marker></defs>
+<rect width="960" height="640" fill="#FFFFFF"/>
+<text x="32" y="44" font-size="20" font-weight="650" fill="#0F1B2D" text-anchor="start">VPN sign-in with a personal account</text>
+<text x="32" y="70" font-size="15" font-weight="400" fill="#5B6777" text-anchor="start">No certificate or password is shared. Identity comes from the identity provider, access from group membership.</text>
+<rect x="25" y="92" width="190" height="54" rx="6" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="120.0" y="113.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="middle">VPN client</text>
+<text x="120.0" y="135.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="middle">on the laptop</text>
+<line x1="120" y1="146" x2="120" y2="600" stroke="#C5CDD8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="245" y="92" width="190" height="54" rx="6" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="340.0" y="124.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="middle">Browser</text>
+<line x1="340" y1="146" x2="340" y2="600" stroke="#C5CDD8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="465" y="92" width="190" height="54" rx="6" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="560.0" y="113.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="middle">Identity provider</text>
+<text x="560.0" y="135.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="middle">Keycloak, self-hosted</text>
+<line x1="560" y1="146" x2="560" y2="600" stroke="#C5CDD8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="715" y="92" width="190" height="54" rx="6" fill="#F7F8FA" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="810.0" y="113.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="middle">Client VPN endpoint</text>
+<text x="810.0" y="135.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="middle">AWS</text>
+<line x1="810" y1="146" x2="810" y2="600" stroke="#C5CDD8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="120" y1="186" x2="336" y2="186" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#an)"/>
+<text x="230.0" y="177" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">1  Start listener on loopback, open browser</text>
+<line x1="340" y1="248" x2="556" y2="248" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#an)"/>
+<text x="450.0" y="239" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">2  Sign in with own account</text>
+<line x1="560" y1="310" x2="344" y2="310" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="450.0" y="301" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">3  Signed SAML assertion: email, group</text>
+<line x1="340" y1="372" x2="124" y2="372" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="230.0" y="363" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">4  POST assertion to loopback address</text>
+<line x1="120" y1="434" x2="806" y2="434" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="465.0" y="425" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">5  Present assertion</text>
+<rect x="640" y="470" width="300" height="84" rx="6" fill="#E6F1F0" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="654" y="497.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">6  Validate and authorize</text>
+<text x="654" y="519.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Signature checked against the IAM</text>
+<text x="654" y="537.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">SAML provider. Rule: VPN group only</text>
+<line x1="810" y1="592" x2="124" y2="592" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="465" y="583" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="middle">7  Tunnel up: private network range only, 12-hour session</text>
+<text x="465" y="616" font-size="13" font-weight="400" fill="#5B6777" text-anchor="middle">Connection written to the VPN connection log</text>
+</svg>

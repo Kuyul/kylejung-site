@@ -19,7 +19,7 @@ The built site makes no third-party requests: fonts are the system font stack an
 
 | What | Where | Now |
 | --- | --- | --- |
-| Domain | `site` in `astro.config.mjs` | `https://kyle.cafe` |
+| Domain | `site` in `astro.config.mjs` | `https://kylejungai.com` |
 | Email | `CONTACT_EMAIL` in `src/config.ts` | empty |
 | LinkedIn | `LINKEDIN_URL` in `src/config.ts` | empty |
 | Profile photo | `PROFILE_IMAGE` in `src/config.ts` | `/profile.svg`, a "KJ" monogram |

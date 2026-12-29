@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" font-family="Inter, system-ui, sans-serif">
+<title>Savings waterfall</title>
+<desc>Waterfall chart of the estimated monthly run-rate: from about 8,540 US dollars before 12 November, minus 1,480 for the first round, minus 365 for leaving EKS extended support, minus 709 for removals on 18 November, to about 5,990. Planned further steps are shown in outline: search cluster minus 1,000, database storage minus 310, node size minus 190.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E6B6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A4A3C"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6777"/></marker></defs>
+<rect width="960" height="600" fill="#FFFFFF"/>
+<text x="32" y="44" font-size="20" font-weight="650" fill="#0F1B2D" text-anchor="start">Estimated monthly run-rate, start to current</text>
+<text x="32" y="70" font-size="15" font-weight="400" fill="#5B6777" text-anchor="start">USD per month at list price. Solid: done. Outline: planned.</text>
+<line x1="60" y1="470.0" x2="930" y2="470.0" stroke="#C5CDD8" stroke-width="1"/>
+<text x="54" y="475.0" font-size="14" font-weight="400" fill="#5B6777" text-anchor="end">0</text>
+<line x1="60" y1="390.0" x2="930" y2="390.0" stroke="#C5CDD8" stroke-width="1"/>
+<text x="54" y="395.0" font-size="14" font-weight="400" fill="#5B6777" text-anchor="end">2,000</text>
+<line x1="60" y1="310.0" x2="930" y2="310.0" stroke="#C5CDD8" stroke-width="1"/>
+<text x="54" y="315.0" font-size="14" font-weight="400" fill="#5B6777" text-anchor="end">4,000</text>
+<line x1="60" y1="230.0" x2="930" y2="230.0" stroke="#C5CDD8" stroke-width="1"/>
+<text x="54" y="235.0" font-size="14" font-weight="400" fill="#5B6777" text-anchor="end">6,000</text>
+<line x1="60" y1="150.0" x2="930" y2="150.0" stroke="#C5CDD8" stroke-width="1"/>
+<text x="54" y="155.0" font-size="14" font-weight="400" fill="#5B6777" text-anchor="end">8,000</text>
+<rect x="70" y="128.3" width="78" height="341.6" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="109.0" y="118.3" font-size="15" font-weight="650" fill="#0F1B2D" text-anchor="middle">$8,540</text>
+<text x="109.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Before</text>
+<text x="109.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">12 Nov</text>
+<rect x="178" y="128.3" width="78" height="59.1" rx="3" fill="#0E6B6B" stroke="#0E6B6B" stroke-width="0"/>
+<text x="217.0" y="118.3" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$1,480</text>
+<line x1="148" y1="128.3" x2="178" y2="128.3" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="217.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Single-AZ,</text>
+<text x="217.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">nodes 8 → 5</text>
+<rect x="286" y="187.5" width="78" height="14.6" rx="3" fill="#0E6B6B" stroke="#0E6B6B" stroke-width="0"/>
+<text x="325.0" y="177.5" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$365</text>
+<line x1="256" y1="187.5" x2="286" y2="187.5" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="325.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">EKS standard</text>
+<text x="325.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">support</text>
+<rect x="394" y="202.2" width="78" height="28.3" rx="3" fill="#0E6B6B" stroke="#0E6B6B" stroke-width="0"/>
+<text x="433.0" y="192.2" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$709</text>
+<line x1="364" y1="202.2" x2="394" y2="202.2" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="433.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Retired stacks,</text>
+<text x="433.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">nodes 5 → 3,</text>
+<text x="433.0" y="530" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">ALBs, IPs</text>
+<rect x="502" y="230.5" width="78" height="239.4" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="541.0" y="220.5" font-size="15" font-weight="650" fill="#0F1B2D" text-anchor="middle">$5,986</text>
+<line x1="472" y1="230.5" x2="502" y2="230.5" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="541.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">18 Nov</text>
+<rect x="610" y="230.5" width="78" height="40.0" rx="3" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="649.0" y="220.5" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$1,000</text>
+<line x1="580" y1="230.5" x2="610" y2="230.5" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="649.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Search</text>
+<text x="649.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">right-size</text>
+<rect x="718" y="270.5" width="78" height="12.4" rx="3" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="757.0" y="260.5" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$310</text>
+<line x1="688" y1="270.5" x2="718" y2="270.5" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="757.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Database</text>
+<text x="757.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">storage</text>
+<rect x="826" y="282.9" width="78" height="7.5" rx="3" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="865.0" y="272.9" font-size="15" font-weight="650" fill="#0E6B6B" text-anchor="middle">−$190</text>
+<line x1="796" y1="282.9" x2="826" y2="282.9" stroke="#5B6777" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="865.0" y="494" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">Node</text>
+<text x="865.0" y="512" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="middle">size</text>
+<text x="32" y="578" font-size="14" font-weight="400" fill="#5B6777" text-anchor="start">Done: −$2,554 a month, 30% of the starting run-rate. Planned figures are estimates and depend on the steps being carried out.</text>
+</svg>

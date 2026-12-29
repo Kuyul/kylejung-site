@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 654" width="960" height="654" role="img" font-family="Inter, system-ui, sans-serif">
+<title>Estimated monthly run-rate by service</title>
+<desc>Horizontal bar chart of the estimated list-price run-rate by service at the 18 November inventory, about 7,060 US dollars a month in total. RDS and OpenSearch together are 60 percent.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E6B6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A4A3C"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6777"/></marker></defs>
+<rect width="960" height="654" fill="#FFFFFF"/>
+<text x="32" y="44" font-size="20" font-weight="650" fill="#0F1B2D" text-anchor="start">Estimated run-rate by service, 18 Nov inventory</text>
+<text x="32" y="70" font-size="15" font-weight="400" fill="#5B6777" text-anchor="start">USD per month at on-demand list price. Total about $7,060. Tax and reseller discount not included.</text>
+<text x="336" y="119" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">RDS (MySQL, 8 TB storage)</text>
+<rect x="350" y="103" width="520.0" height="24" rx="3" fill="#0E6B6B" stroke="none" stroke-width="0"/>
+<text x="880.0" y="120" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$2,270</text>
+<text x="336" y="157" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">OpenSearch (9 nodes, 4.8 TB)</text>
+<rect x="350" y="141" width="451.2" height="24" rx="3" fill="#0E6B6B" stroke="none" stroke-width="0"/>
+<text x="811.2" y="158" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$1,970</text>
+<text x="336" y="195" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">EC2 instances (5 nodes + 4 servers)</text>
+<rect x="350" y="179" width="256.5" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="616.5" y="196" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$1,120</text>
+<text x="336" y="233" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">EKS control plane, extended support</text>
+<rect x="350" y="217" width="100.7" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="460.7" y="234" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$440</text>
+<text x="336" y="271" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">S3 (18 TB)</text>
+<rect x="350" y="255" width="80.1" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="440.1" y="272" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$350</text>
+<text x="336" y="309" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">NAT gateway</text>
+<rect x="350" y="293" width="52.6" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="412.6" y="310" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$230</text>
+<text x="336" y="347" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">Load balancers (8)</text>
+<rect x="350" y="331" width="33.2" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="393.2" y="348" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$145</text>
+<text x="336" y="385" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">ECR (46 repositories)</text>
+<rect x="350" y="369" width="28.6" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="388.6" y="386" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$125</text>
+<text x="336" y="423" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">EBS volumes and snapshots</text>
+<rect x="350" y="407" width="26.3" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="386.3" y="424" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$115</text>
+<text x="336" y="461" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">Public IPv4 addresses (23)</text>
+<rect x="350" y="445" width="19.4" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="379.4" y="462" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$85</text>
+<text x="336" y="499" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">Fargate</text>
+<rect x="350" y="483" width="19.4" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="379.4" y="500" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$85</text>
+<text x="336" y="537" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">Client VPN</text>
+<rect x="350" y="521" width="17.1" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="377.1" y="538" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$75</text>
+<text x="336" y="575" font-size="15" font-weight="400" fill="#0F1B2D" text-anchor="end">Logs and other</text>
+<rect x="350" y="559" width="13.7" height="24" rx="3" fill="#0F1B2D" stroke="none" stroke-width="0"/>
+<text x="373.7" y="576" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">$60</text>
+<line x1="350" y1="94" x2="350" y2="594" stroke="#C5CDD8" stroke-width="1"/>
+<text x="32" y="632" font-size="14" font-weight="400" fill="#5B6777" text-anchor="start">Teal: the two services that carry 60% of the run-rate.</text>
+</svg>

@@ -11,6 +11,7 @@ metric: "<2s"
 metricLabel: statistics over 100M+ rows
 cover: /work/mysql-to-bigquery-replication-and-fast-statistics/architecture.svg
 coverAlt: Diagram of replication from MySQL to BigQuery and the three read paths behind the API
+area: Cloud
 order: 5
 draft: false
 ---

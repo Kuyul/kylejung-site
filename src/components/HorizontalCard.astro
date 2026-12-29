@@ -1,6 +1,7 @@
 ---
 // The template's horizontal card. The picture slot shows an optional cover image
 // with the headline figure (metric + metricLabel) under it, or the figure alone.
+// `area` (case studies: "AI" or "Cloud") is shown as a small badge above the title.
 const {
   cover,
   coverAlt = "",
@@ -9,6 +10,7 @@ const {
   url,
   badge,
   badgeClass = "badge-secondary",
+  area,
   draft = false,
   metric,
   metricLabel,
@@ -45,6 +47,7 @@ const {
         )
       }
       <div class="grow w-full">
+        {area && <div class="badge badge-outline badge-sm mb-2">{area}</div>}
         <h2 class="text-xl font-bold">
           {title}
           {draft && <span class="badge badge-warning mx-2 align-middle">Draft</span>}

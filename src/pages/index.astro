@@ -1,19 +1,95 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
-import { getPosts, getWork } from "../lib/content";
+import { getPosts, getWork, WORK_AREAS } from "../lib/content";
 import createSlug from "../lib/createSlug";
 
 const work = await getWork();
 const last_posts = (await getPosts()).slice(0, 3);
+
+// "Selected work" lists the case studies under two subheadings, AI then Cloud.
+const groups = WORK_AREAS.map((area) => ({
+  area,
+  entries: work.filter((entry) => entry.data.area === area),
+})).filter((group) => group.entries.length > 0);
+
+// Shown as a compact strip under the headline.
+const availability = [
+  "Open to contract roles",
+  "Open to relocation",
+  "New Zealand citizen, full working rights in Australia and New Zealand",
+];
+
+// Skills by category, shown first on the page. Security comes last: it is a
+// supporting capability, not the lead.
+const skills = [
+  {
+    name: "AI",
+    items: [
+      "LLM and RAG systems",
+      "Frontier and open-weight models",
+      "AI agents and MCP tools",
+      "LLM-assisted extraction and ETL",
+      "Microsoft Foundry",
+      "On-premise and air-gapped deployment",
+      "AI guardrails",
+    ],
+  },
+  {
+    name: "Cloud",
+    items: [
+      "AWS",
+      "EKS, EC2, ECR, Lambda",
+      "VPC and Client VPN",
+      "S3, RDS, OpenSearch",
+      "CloudFormation",
+      "GCP (BigQuery, Datastream)",
+      "Cost optimization",
+    ],
+  },
+  {
+    name: "DevOps",
+    items: [
+      "Kubernetes",
+      "Docker",
+      "CI/CD (Jenkins, CodeBuild)",
+      "Argo Workflows",
+      "Temporal",
+      "Datadog",
+      "CloudWatch",
+    ],
+  },
+  {
+    name: "Data and languages",
+    items: [
+      "Python",
+      "Node.js",
+      "SQL",
+      "Bash",
+      "MySQL",
+      "BigQuery",
+      "Elasticsearch",
+    ],
+  },
+  {
+    name: "Security",
+    items: [
+      "IAM and least privilege",
+      "MFA and SAML SSO",
+      "Secrets Manager",
+      "CloudTrail and security logging",
+      "Incident response",
+    ],
+  },
+];
 
 // Headline figures, each taken from the text of a case study and linked to
 // it. A figure is shown only while its case study is visible, so a draft's
 // numbers never reach a production build.
 const figures = [
   { slug: "air-gapped-contract-review", value: "20h → 2h", label: "Review time per contract" },
-  { slug: "air-gapped-contract-review", value: "<5%", label: "Clauses missed in review" },
   { slug: "ai-tender-analysis-platform", value: "+45.5%", label: "Client bid revenue" },
+  { slug: "cutting-aws-run-rate-after-a-product-sunset", value: "30%", label: "AWS run-rate cut" },
   {
     slug: "mysql-to-bigquery-replication-and-fast-statistics",
     value: "<2s",
@@ -27,19 +103,24 @@ const figures = [
     <h1>
       <span class="block text-5xl font-bold">I'm Kyle Jung.</span>
       <span class="block text-3xl py-3 font-bold">
-        I build AI systems for document-heavy enterprise work, and I run AWS platforms and their security.
+        I build AI systems and the cloud platforms they run on, with security designed in from the start.
       </span>
     </h1>
+    <ul class="availability" aria-label="Availability">
+      {availability.map((item) => <li>{item}</li>)}
+    </ul>
     <div class="py-2 text-lg">
       <p>
         I am CTO and co-founder of Cliwant, a Korean B2B2G SaaS company on AWS that helps businesses win
         public-sector work with procurement, budget and tender intelligence. There I have led enterprise AI
         projects from design through to delivery, including systems that run inside the client's own
-        environment, while leading infrastructure, security and platform.
+        environment. I also run the AWS platform underneath it: Kubernetes, CI/CD, data pipelines and access
+        control.
       </p>
       <p class="mt-4">
-        I am a New Zealand citizen based in Seoul. I take contract roles in Australia and New Zealand, and I
-        consult on AI delivery and AWS security. More on the <a class="link link-primary" href="/cv/">CV</a> page.
+        Security is part of how I build, not a separate specialty. Least-privilege access, private networking
+        and audit logging go into the design from the first day. I am based in Seoul. More on the
+        <a class="link link-primary" href="/cv/">CV</a> page.
       </p>
     </div>
     <div class="mt-8">
@@ -47,6 +128,24 @@ const figures = [
       <a class="btn btn-outline ml-5" href="/cv/">CV</a>
     </div>
   </div>
+
+  <section class="mb-12" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="text-3xl w-full font-bold mb-5">Skills</h2>
+    <div class="home-skills">
+      {
+        skills.map((group) => (
+          <div class="cafe-card home-skills__group">
+            <h3 class="home-skills__name">{group.name}</h3>
+            <ul class="home-skills__list">
+              {group.items.map((item) => (
+                <li class="badge badge-outline">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 
   {
     figures.length > 0 && (
@@ -62,24 +161,68 @@ const figures = [
     )
   }
 
+  <section class="home-gallery mb-12" aria-label="Photos from projects and talks">
+    <button type="button" class="home-gallery__tile home-gallery__tile--lead" data-gallery-index="0" aria-label="Open photo: On site with a client">
+      <img src="/work/air-gapped-contract-review/photo-onsite-1.webp" alt="Five people standing in the lobby of a client's office" loading="lazy" />
+      <span class="home-gallery__label">On site with a client</span>
+    </button>
+    <button type="button" class="home-gallery__tile" data-gallery-index="1" aria-label="Open photo: Whiteboard session">
+      <img src="/work/air-gapped-contract-review/photo-whiteboard.webp" alt="One person at a whiteboard covered in formulas, with two others listening" loading="lazy" />
+      <span class="home-gallery__label">Whiteboard session</span>
+    </button>
+    <button type="button" class="home-gallery__tile" data-gallery-index="2" aria-label="Open photo: On stage">
+      <img src="/gallery/on-stage.webp" alt="Kyle Jung speaking on stage with a microphone in front of a projected slide" loading="lazy" />
+      <span class="home-gallery__label">On stage</span>
+    </button>
+    <button type="button" class="home-gallery__tile" data-gallery-index="3" aria-label="Open photo: Working session">
+      <img src="/work/air-gapped-contract-review/photo-review-session.webp" alt="Six people around a meeting table, talking and laughing" loading="lazy" />
+      <span class="home-gallery__label">Working session</span>
+    </button>
+    <button type="button" class="home-gallery__tile" data-gallery-index="4" aria-label="Open photo: Client demo">
+      <img src="/work/ai-tender-analysis-platform/photo-demo-2.webp" alt="A presenter pointing at a platform on a monitor for two onlookers at a demo booth" loading="lazy" />
+      <span class="home-gallery__label">Client demo</span>
+    </button>
+  </section>
+
+  <dialog class="home-lightbox" aria-label="Photo viewer">
+    <button type="button" class="home-lightbox__btn home-lightbox__close" aria-label="Close">&times;</button>
+    <button type="button" class="home-lightbox__btn home-lightbox__prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="home-lightbox__figure">
+      <img class="home-lightbox__img" src="" alt="" />
+      <figcaption class="home-lightbox__caption"></figcaption>
+    </figure>
+    <button type="button" class="home-lightbox__btn home-lightbox__next" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
+  <p class="cafe-card px-5 py-4 mb-12">
+    Side project: <a class="link link-primary" href="/agent-sandbox/">Agent Sandbox</a>, a safe place to try AI
+    agents. Early access is open.
+  </p>
+
   <div>
     <h2 class="text-3xl w-full font-bold mb-2">Selected work</h2>
   </div>
 
   {
-    work.map((entry, i) => (
-      <>
-        <HorizontalCard
-          title={entry.data.title}
-          desc={entry.data.summary}
-          url={`/work/${entry.slug}/`}
-          badge={entry.data.metric && [entry.data.metric, entry.data.metricLabel].filter(Boolean).join(" ")}
-          badgeClass="badge-accent"
-          cover={entry.data.cover}
-          coverAlt={entry.data.coverAlt}
-          draft={entry.data.draft}
-        />
-      </>
+    groups.map((group) => (
+      <section aria-labelledby={`area-${group.area.toLowerCase()}`}>
+        <h3 id={`area-${group.area.toLowerCase()}`} class="text-2xl w-full font-bold mt-6">
+          {group.area}
+        </h3>
+        {group.entries.map((entry) => (
+          <HorizontalCard
+            title={entry.data.title}
+            desc={entry.data.summary}
+            url={`/work/${entry.slug}/`}
+            area={entry.data.area}
+            badge={entry.data.metric && [entry.data.metric, entry.data.metricLabel].filter(Boolean).join(" ")}
+            badgeClass="badge-accent"
+            cover={entry.data.cover}
+            coverAlt={entry.data.coverAlt}
+            draft={entry.data.draft}
+          />
+        ))}
+      </section>
     ))
   }
 
@@ -104,3 +247,210 @@ const figures = [
     )
   }
 </BaseLayout>
+
+<style>
+  .home-skills {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .home-skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .home-skills__group:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  .home-skills__group {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .home-skills__name {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .home-skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .home-skills__list .badge {
+    height: auto;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .home-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 9rem;
+    gap: 0.75rem;
+  }
+  .home-gallery__tile {
+    position: relative;
+    display: block;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid oklch(var(--b3));
+  }
+  .home-gallery__tile--lead {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .home-gallery__tile--wide {
+    grid-column: span 2;
+  }
+  .home-gallery__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .home-gallery__tile:hover img,
+  .home-gallery__tile:focus-visible img {
+    transform: scale(1.04);
+  }
+  .home-gallery__label {
+    text-align: left;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.5rem 0.75rem 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0));
+  }
+  @media (min-width: 48rem) {
+    .home-gallery {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 10.5rem;
+    }
+  }
+  .home-lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .home-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .home-lightbox::backdrop {
+    background: rgb(0 0 0 / 0.88);
+  }
+  .home-lightbox__figure {
+    margin: 0;
+    max-width: min(92vw, 80rem);
+    text-align: center;
+  }
+  .home-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    margin: 0 auto;
+    border-radius: 0.5rem;
+  }
+  .home-lightbox__caption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: #fff;
+  }
+  .home-lightbox__btn {
+    position: fixed;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: #fff;
+    background: rgb(255 255 255 / 0.14);
+    cursor: pointer;
+  }
+  .home-lightbox__btn:hover,
+  .home-lightbox__btn:focus-visible {
+    background: rgb(255 255 255 / 0.3);
+  }
+  .home-lightbox__close {
+    top: 1rem;
+    right: 1rem;
+  }
+  .home-lightbox__prev {
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .home-lightbox__next {
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-gallery__tile img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Home gallery: a tile opens the photo viewer; arrows, swipe and Escape work inside it.
+  const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>(".home-gallery__tile"));
+  const dialog = document.querySelector<HTMLDialogElement>(".home-lightbox");
+  const image = dialog?.querySelector<HTMLImageElement>(".home-lightbox__img");
+  const caption = dialog?.querySelector<HTMLElement>(".home-lightbox__caption");
+  let current = 0;
+
+  function show(index: number) {
+    if (!dialog || !image || !caption || tiles.length === 0) return;
+    current = (index + tiles.length) % tiles.length;
+    const thumb = tiles[current].querySelector("img");
+    const label = tiles[current].querySelector(".home-gallery__label");
+    image.src = thumb?.getAttribute("src") ?? "";
+    image.alt = thumb?.getAttribute("alt") ?? "";
+    caption.textContent = `${label?.textContent ?? ""} (${current + 1} of ${tiles.length})`;
+  }
+
+  if (dialog) {
+    tiles.forEach((tile, index) =>
+      tile.addEventListener("click", () => {
+        show(index);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector(".home-lightbox__close")?.addEventListener("click", () => dialog.close());
+    dialog.querySelector(".home-lightbox__prev")?.addEventListener("click", () => show(current - 1));
+    dialog.querySelector(".home-lightbox__next")?.addEventListener("click", () => show(current + 1));
+    // A click on the dark area around the photo closes the viewer.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    });
+    let touchX = 0;
+    dialog.addEventListener("touchstart", (event) => (touchX = event.changedTouches[0].clientX), { passive: true });
+    dialog.addEventListener(
+      "touchend",
+      (event) => {
+        const dx = event.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      },
+      { passive: true },
+    );
+    dialog.addEventListener("close", () => tiles[current]?.focus());
+  }
+</script>

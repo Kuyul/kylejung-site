@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 616" width="960" height="616" role="img" font-family="Inter, system-ui, sans-serif">
+<title>Privileged access flow</title>
+<desc>An engineer signs in as an IAM user that carries no admin policy, presents an MFA code, and assumes a role through STS. The working role has PowerUser rights for twelve hours. A separate IAM-admin role allows IAM changes for one hour. A read-only role is also available. The former shared long-lived admin key is retired.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F1B2D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0E6B6B"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A4A3C"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6777"/></marker></defs>
+<rect width="960" height="616" fill="#FFFFFF"/>
+<text x="32" y="44" font-size="20" font-weight="650" fill="#0F1B2D" text-anchor="start">Privileged access after the redesign</text>
+<text x="32" y="70" font-size="15" font-weight="400" fill="#5B6777" text-anchor="start">Rights are attached to roles, not to people. A role is only issued to a session that has just presented MFA.</text>
+<rect x="32" y="170" width="170" height="96" rx="6" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="46" y="194.5" font-size="16" font-weight="600" fill="#0F1B2D" text-anchor="start">Engineer</text>
+<text x="46" y="217.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">IAM user with no</text>
+<text x="46" y="235.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">admin policy,</text>
+<text x="46" y="253.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">own access key</text>
+<rect x="244" y="182" width="120" height="72" rx="6" fill="#E6F1F0" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="304.0" y="212.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="middle">MFA code</text>
+<text x="304.0" y="234.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="middle">from own device</text>
+<rect x="406" y="158" width="200" height="120" rx="6" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.5"/>
+<text x="420" y="194.5" font-size="16" font-weight="600" fill="#0F1B2D" text-anchor="start">STS AssumeRole</text>
+<text x="420" y="217.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Each role trusts only</text>
+<text x="420" y="235.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">a session where</text>
+<text x="420" y="253.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">MFA present = true</text>
+<line x1="202" y1="218" x2="240" y2="218" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#an)"/>
+<line x1="364" y1="218" x2="402" y2="218" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#an)"/>
+<rect x="656" y="96" width="280" height="92" rx="6" fill="#E6F1F0" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="670" y="127.5" font-size="16" font-weight="600" fill="#0F1B2D" text-anchor="start">Working role</text>
+<text x="670" y="150.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Named users only. PowerUser + PassRole</text>
+<text x="670" y="168.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">for four services. Up to 12 hours</text>
+<path d="M606 218 L630 218 L630 142.0 L652 142.0" fill="none" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="936" y="206" font-size="13" font-weight="600" fill="#5B6777" text-anchor="end">→ AWS APIs, kubectl</text>
+<rect x="656" y="224" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="670" y="251.5" font-size="16" font-weight="600" fill="#0F1B2D" text-anchor="start">IAM-admin role</text>
+<text x="670" y="274.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">IAM changes only.</text>
+<text x="670" y="292.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Session: 1 hour, separate profile</text>
+<path d="M606 218 L630 218 L630 266.0 L652 266.0" fill="none" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="936" y="326" font-size="13" font-weight="600" fill="#5B6777" text-anchor="end">→ IAM changes</text>
+<rect x="656" y="344" width="280" height="84" rx="6" fill="#FFFFFF" stroke="#0E6B6B" stroke-width="1.5"/>
+<text x="670" y="371.5" font-size="16" font-weight="600" fill="#0F1B2D" text-anchor="start">Read-only role</text>
+<text x="670" y="394.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Named users only.</text>
+<text x="670" y="412.5" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">ReadOnly and cluster view</text>
+<path d="M606 218 L630 218 L630 386.0 L652 386.0" fill="none" stroke="#0E6B6B" stroke-width="1.5" marker-end="url(#at)"/>
+<text x="936" y="446" font-size="13" font-weight="600" fill="#5B6777" text-anchor="end">→ Audits, reviews</text>
+<text x="406" y="300" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Temporary credentials,</text>
+<text x="406" y="317" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">cached on the laptop</text>
+<text x="406" y="334" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">until they expire</text>
+<rect x="32" y="476" width="904" height="118" rx="8" fill="#F7F8FA" stroke="#C5CDD8" stroke-width="1"/>
+<text x="52" y="504" font-size="14" font-weight="650" fill="#9A4A3C" text-anchor="start">RETIRED</text>
+<rect x="52" y="518" width="330" height="56" rx="6" fill="#F6ECE9" stroke="#9A4A3C" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="66" y="540.0" font-size="15" font-weight="600" fill="#0F1B2D" text-anchor="start">Shared admin access key</text>
+<text x="66" y="562.0" font-size="13" font-weight="400" fill="#5B6777" text-anchor="start">Three years old, no MFA, full account rights</text>
+<line x1="46" y1="570" x2="388" y2="522" stroke="#9A4A3C" stroke-width="2"/>
+<text x="410" y="528" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Was used by: the cluster-management server, two workstations, kubectl.</text>
+<text x="410" y="550" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Each consumer was moved first, then the key was deactivated.</text>
+<text x="410" y="572" font-size="14" font-weight="400" fill="#0F1B2D" text-anchor="start">Four legacy roles with AdministratorAccess were deleted the same day.</text>
+</svg>

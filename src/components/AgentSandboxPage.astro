@@ -1,0 +1,353 @@
+---
+// Agent Sandbox landing page, shared by /agent-sandbox/ and /ko/agent-sandbox/.
+// All copy comes from src/data/agent-sandbox.ts.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AgentSandboxDiagram from "./AgentSandboxDiagram.astro";
+import AgentSandboxIcon from "./AgentSandboxIcon.astro";
+import { agentSandbox, AGENT_SANDBOX_ALTERNATES, type Lang } from "../data/agent-sandbox";
+import { LINKEDIN_URL, WAITLIST_FORM_ACTION } from "../config";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = agentSandbox[lang];
+---
+
+<BaseLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  lang={lang}
+  alternates={AGENT_SANDBOX_ALTERNATES}
+  sideBarActiveItemID="agent-sandbox"
+>
+  <!-- 1. Hero -->
+  <section class="pb-4" aria-labelledby="hero-title">
+    <p class="text-right text-sm">
+      <a href={t.switchLang.href} class="link link-primary" lang={t.switchLang.lang} hreflang={t.switchLang.lang}>
+        {t.switchLang.label}
+      </a>
+    </p>
+    <p class="sbx-label text-accent mt-4">{t.hero.label}</p>
+    <h1 id="hero-title" class="text-4xl md:text-5xl font-bold mt-3 md:leading-tight">{t.hero.title}</h1>
+    <p class="text-lg mt-5 max-w-[42rem]">{t.hero.lede}</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#join" class="btn btn-primary">{t.hero.primary}</a>
+      <a href="#how" class="btn btn-outline">{t.hero.secondary}</a>
+    </div>
+    <div class="mt-10">
+      <AgentSandboxDiagram {...t.diagram} />
+    </div>
+  </section>
+
+  <!-- 2. What goes wrong on your own machine -->
+  <section class="sbx-section" aria-labelledby="risk-title">
+    <p class="sbx-label">{t.risk.label}</p>
+    <h2 id="risk-title" class="text-3xl font-bold mt-2">{t.risk.title}</h2>
+    <ul class="mt-8">
+      {
+        t.risk.items.map((r) => (
+          <li class="grid gap-x-8 gap-y-1 border-t border-base-300 py-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] last:border-b">
+            <h3 class="text-lg font-bold">{r.title}</h3>
+            <p class="opacity-80">{r.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="sbx-closing mt-8 text-xl font-semibold">{t.risk.closing}</p>
+  </section>
+
+  <!-- 3. How it keeps you safe -->
+  <section id="how" class="sbx-section" aria-labelledby="how-title">
+    <p class="sbx-label">{t.controls.label}</p>
+    <h2 id="how-title" class="text-3xl font-bold mt-2">{t.controls.title}</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {
+        t.controls.items.map((c) => (
+          <li class="cafe-card p-5">
+            <span class="cafe-inset inline-flex h-11 w-11 items-center justify-center text-accent">
+              <AgentSandboxIcon name={c.icon} />
+            </span>
+            <h3 class="text-lg font-bold mt-4">{c.title}</h3>
+            <p class="opacity-80 mt-1">{c.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 4. How it will work -->
+  <section class="sbx-section" aria-labelledby="steps-title">
+    <p class="sbx-label">{t.steps.label}</p>
+    <h2 id="steps-title" class="text-3xl font-bold mt-2">{t.steps.title}</h2>
+    <ol class="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-3">
+      {
+        t.steps.items.map((s, i) => (
+          <li>
+            <p class="sbx-step cafe-figure text-accent">{String(i + 1).padStart(2, "0")}</p>
+            <h3 class="text-lg font-bold mt-3">{s.title}</h3>
+            <p class="opacity-80 mt-1">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="cafe-card mt-8 px-5 py-4 text-[0.95rem]" role="note">{t.steps.note}</p>
+  </section>
+
+  <!-- 5. Who it is for -->
+  <section class="sbx-section" aria-labelledby="fit-title">
+    <h2 id="fit-title" class="text-3xl font-bold">{t.fit.title}</h2>
+    <div class="mt-8 grid gap-8 sm:grid-cols-2">
+      <div>
+        <h3 class="text-lg font-bold border-b border-base-300 pb-3">{t.fit.goodTitle}</h3>
+        <ul class="sbx-ticks mt-4">
+          {t.fit.good.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold border-b border-base-300 pb-3">{t.fit.notTitle}</h3>
+        <ul class="sbx-crosses mt-4">
+          {t.fit.not.map((n) => <li>{n}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-8 border-t border-base-300 pt-5">
+      {t.fit.contact.before}<a href="/contact/" class="link link-primary">{t.fit.contact.link}</a>{t.fit.contact.after}
+    </p>
+  </section>
+
+  <!-- 6. Who is building it -->
+  <section class="sbx-section" aria-labelledby="builder-title">
+    <h2 id="builder-title" class="text-3xl font-bold">{t.builder.title}</h2>
+    <div class="mt-6 max-w-[42rem]">
+      <p class="text-lg">{t.builder.text[0]}</p>
+      {t.builder.text.slice(1).map((p) => <p class="opacity-80 mt-3">{p}</p>)}
+      <p class="mt-5">
+        <a href="/work/hardening-a-production-aws-account/" class="link link-primary" hreflang="en">{t.builder.link}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="sbx-section" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="text-3xl font-bold">{t.faq.title}</h2>
+    <div class="sbx-faq mt-6">
+      {
+        t.faq.items.map((f) => (
+          <details>
+            <summary>
+              <span>{f.q}</span>
+              <span class="sbx-faq__plus" aria-hidden="true" />
+            </summary>
+            <p class="opacity-80 pb-5 pr-10">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 8. Join -->
+  <section id="join" class="sbx-section" aria-labelledby="join-title">
+    <div class="cafe-card p-6 md:p-8 grid gap-8 md:grid-cols-2">
+      <div>
+        <h2 id="join-title" class="text-3xl font-bold">{t.join.title}</h2>
+        <p class="opacity-80 mt-3">{t.join.text}</p>
+      </div>
+      <div>
+        {
+          WAITLIST_FORM_ACTION ? (
+            <form method="post" action={WAITLIST_FORM_ACTION} class="sbx-form">
+              <div class="sbx-field">
+                <label for="wl-email">{t.join.email}</label>
+                <input id="wl-email" name="email" type="email" required autocomplete="email" inputmode="email" class="input input-bordered w-full bg-base-100" />
+              </div>
+              <div class="sbx-field">
+                <label for="wl-use-case">
+                  {t.join.useCase} <span class="font-normal opacity-70">({t.join.optional})</span>
+                </label>
+                <textarea id="wl-use-case" name="use_case" rows="4" class="textarea textarea-bordered w-full bg-base-100 text-base" />
+              </div>
+              <div class="sbx-field">
+                <label for="wl-worry">
+                  {t.join.worry} <span class="font-normal opacity-70">({t.join.optional})</span>
+                </label>
+                <select id="wl-worry" name="worry" class="select select-bordered w-full bg-base-100">
+                  <option value="">{t.join.worryPlaceholder}</option>
+                  {t.join.worries.map((w) => <option value={w.value}>{w.label}</option>)}
+                </select>
+              </div>
+              <input type="hidden" name="lang" value={lang} />
+              <div class="sbx-hp" aria-hidden="true">
+                <label for="wl-company">Company</label>
+                <input id="wl-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button type="submit" class="btn btn-primary w-full sm:w-auto">{t.join.submit}</button>
+            </form>
+          ) : (
+            <div class="cafe-inset flex gap-4 p-5" role="status">
+              <span class="cafe-card inline-flex h-11 w-11 shrink-0 items-center justify-center text-accent">
+                <AgentSandboxIcon name="calendar" />
+              </span>
+              <div>
+                <p class="sbx-label">{t.join.statusLabel}</p>
+                <p class="mt-1 text-lg font-semibold leading-snug">{t.join.pending}</p>
+                {LINKEDIN_URL && (
+                  <p class="mt-3">
+                    <a href={LINKEDIN_URL} class="link link-primary" rel="noopener">
+                      {t.join.linkedin}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Sections are separated by a hairline, like the dividers elsewhere on the site. */
+  .sbx-section {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid oklch(var(--b3));
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Small label above a heading: same treatment as "Result" on a case study. */
+  .sbx-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .sbx-label.text-accent {
+    opacity: 1;
+  }
+
+  .sbx-closing {
+    max-width: 34rem;
+    padding-left: 1.1rem;
+    border-left: 2px solid oklch(var(--a));
+    line-height: 1.4;
+  }
+  :lang(ko) .sbx-closing {
+    line-height: 1.5;
+  }
+
+  .sbx-step {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+  }
+  .sbx-step::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid oklch(var(--b3));
+  }
+
+  /* "A good fit": a check mark. "Not what this is": a cross. */
+  .sbx-ticks > li,
+  .sbx-crosses > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .sbx-ticks > li + li,
+  .sbx-crosses > li + li {
+    margin-top: 0.6rem;
+  }
+  .sbx-ticks > li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.5em;
+    width: 0.85rem;
+    height: 0.45rem;
+    border-left: 2px solid oklch(var(--a));
+    border-bottom: 2px solid oklch(var(--a));
+    transform: rotate(-45deg);
+  }
+  .sbx-crosses > li::before,
+  .sbx-crosses > li::after {
+    content: "";
+    position: absolute;
+    left: 0.05rem;
+    top: 0.78em;
+    width: 0.85rem;
+    border-top: 2px solid oklch(var(--bc) / 0.6);
+  }
+  .sbx-crosses > li::before {
+    transform: rotate(45deg);
+  }
+  .sbx-crosses > li::after {
+    transform: rotate(-45deg);
+  }
+
+  /* FAQ: native <details>, a plus that turns into a minus when open. */
+  .sbx-faq > details {
+    border-top: 1px solid oklch(var(--b3));
+  }
+  .sbx-faq > details:last-child {
+    border-bottom: 1px solid oklch(var(--b3));
+  }
+  .sbx-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sbx-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .sbx-faq__plus {
+    position: relative;
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    color: oklch(var(--a));
+  }
+  .sbx-faq__plus::before,
+  .sbx-faq__plus::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    border-top: 2px solid currentColor;
+    transform: translateY(-50%);
+  }
+  .sbx-faq__plus::after {
+    transform: translateY(-50%) rotate(90deg);
+    transition: transform 0.15s ease;
+  }
+  .sbx-faq details[open] .sbx-faq__plus::after {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  .sbx-field {
+    margin-bottom: 1.1rem;
+  }
+  .sbx-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  /* Honeypot: off screen for people, still present for bots. */
+  .sbx-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

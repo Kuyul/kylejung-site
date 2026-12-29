@@ -9,9 +9,10 @@ export interface Props {
 	description: string;
 	image?: string;
 	ogType?: string;
+	alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description, image, ogType = 'website' } = Astro.props;
+const { title, description, image, ogType = 'website', alternates = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Browser chrome color for each theme: base-100 of "cafe" and "cafe-night".
@@ -25,6 +26,7 @@ const THEME_COLORS = { [LIGHT_THEME]: '#FAFAF7', [DARK_THEME]: '#15181B' };
 <meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLORS[LIGHT_THEME]} />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLORS[DARK_THEME]} />
 <link rel="canonical" href={canonical} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site).href} />)}
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 

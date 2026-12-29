@@ -20,7 +20,7 @@ function remarkStripComments() {
 // https://astro.build/config
 export default defineConfig({
   // Canonical URLs, the sitemap, robots.txt and the RSS feed are built from this value.
-  site: 'https://kyle.cafe',
+  site: 'https://kylejungai.com',
   integrations: [mdx(), sitemap(), tailwind()],
   markdown: {
     remarkPlugins: [remarkStripComments],

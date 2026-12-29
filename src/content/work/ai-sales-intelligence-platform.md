@@ -9,8 +9,9 @@ stack:
   - SQL Server
   - On-premise deployment
   - SSO
-cover: /work/ai-sales-intelligence-platform/architecture.svg
-coverAlt: Data flow diagram of the sales intelligence platform on the client's on-premise servers
+cover: /work/ai-sales-intelligence-platform/photo-session-1.webp
+coverAlt: People working at laptops around a meeting table at the client's office
+area: AI
 order: 2.5
 draft: false
 ---
@@ -151,6 +152,14 @@ The platform went live on 30 September 2026 for the three divisions, with 65 bus
 The first plan gave hypercare one week. The client asked for four, on the grounds that the feedback loop could only be judged once people were using it, and that is what we ran.
 
 After handover: source code in the client's repository, operator and user documentation, a monthly meeting with business users, and a maintenance arrangement in which defects are fixed directly and new requests are agreed separately.
+
+<figure class="photo-pair">
+  <div class="photo-pair__grid">
+    <a href="/work/ai-sales-intelligence-platform/photo-session-1.webp"><img src="/work/ai-sales-intelligence-platform/photo-session-1.webp" alt="People working at laptops around a meeting table, two of them pointing at the same screen" loading="lazy" /></a>
+    <a href="/work/ai-sales-intelligence-platform/photo-session-2.webp"><img src="/work/ai-sales-intelligence-platform/photo-session-2.webp" alt="Four people at a meeting table with laptops, posing for the camera" loading="lazy" /></a>
+  </div>
+  <figcaption>With the client's team at their office during the project.</figcaption>
+</figure>
 
 ## Notes
 
