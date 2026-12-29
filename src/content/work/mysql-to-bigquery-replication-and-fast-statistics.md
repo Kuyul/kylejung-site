@@ -20,15 +20,19 @@ draft: false
 
 Cliwant sells procurement, budget and tender intelligence, so the product depends on a large body of procurement data. That data sits in large-scale MySQL on RDS and runs to hundreds of millions of records.
 
-Users need statistics and reports across that data, and they need them quickly enough that analysis feels near-instant.
+Users need statistics and reports across that data. They also need them quickly, quickly enough that analysis feels near-instant.
 
 ### Why the source database was not enough
 
-The MySQL database is the system of record. Collectors and ETL jobs write to it, and the product reads individual tenders, results and contracts from it. Statistics are a different kind of read. A question such as "which companies has this company bid against, and who won" touches every bid-opening record the company appears in and joins that table to itself. Those are scans and aggregations over whole tables, and they do not belong on the database that serves record lookups and takes the writes.
+Why not just run the statistics on MySQL? The data is already there.
+
+The MySQL database is the system of record. Collectors and ETL jobs write to it, and the product reads individual tenders, results and contracts from it. Statistics are a different kind of read.
+
+Take a question such as "which companies has this company bid against, and who won". It touches every bid-opening record the company appears in and joins that table to itself. Those are scans and aggregations over whole tables. They do not belong on the database that serves record lookups and takes the writes.
 
 ## What I built
 
-**Replication.** I built automated replication of hundreds of millions of procurement records from MySQL to BigQuery through Datastream. Datastream reads changes from the source and applies them to BigQuery, so the warehouse copy follows the source without hand-run exports.
+**Replication.** I built automated replication of hundreds of millions of procurement records from MySQL to BigQuery through Datastream. Datastream reads changes from the source and applies them to BigQuery, so the warehouse copy follows the source and nobody has to run exports by hand.
 
 **Statistics.** On top of the replicated data I built fast statistics features.
 
@@ -53,13 +57,13 @@ Keeping the roles separate is most of the design. Search does not wait on a ware
 
 ### What the statistics queries look like
 
-The competitor analysis is a good example. For one company it joins the bid-opening table to itself on the tender key to find every other company that bid on the same tenders, joins in the result and award tables, and counts per competitor how often they met, who won and when they last competed. Filters for date range and tender name are passed as query parameters, not built into the SQL string.
+The competitor analysis is a good example. For one company, it joins the bid-opening table to itself on the tender key to find every other company that bid on the same tenders. It then joins in the result and award tables and counts, per competitor, how often they met, who won and when they last competed. Filters for date range and tender name are passed as query parameters, not built into the SQL string.
 
 Contract statistics need several aggregates for one screen: totals, rankings by buying agency and rankings by supplier. Those are independent queries, so the API runs them in parallel and assembles the response when all have returned. The time the user waits is the slowest query, not the sum.
 
 One batch job sits beside the replication. Contract data is assembled from staging tables by an ETL step, and that job uploads its output to BigQuery directly once the step finishes.
 
-The analytics layer is also allowed to be absent. If warehouse credentials are missing in an environment, the API starts without the statistics features and the other paths keep working.
+I also allowed the analytics layer to be absent. If warehouse credentials are missing in an environment, the API starts without the statistics features and the other paths keep working.
 
 <figure>
   <img src="/work/mysql-to-bigquery-replication-and-fast-statistics/statistics-view.webp" alt="A stacked bar chart from Cliwant's product showing monthly contract and award amounts over twelve months." width="1124" height="564" loading="lazy" decoding="async" />

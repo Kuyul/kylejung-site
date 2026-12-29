@@ -21,15 +21,17 @@ draft: false
 
 ## Problem
 
-This was platform work first: the goal was a production account the team could keep operating, with access and exposure fixed as part of that.
+I think of this as platform work first. The goal was a production account the team could keep operating, and fixing access and exposure was part of that.
 
-Cliwant runs its main SaaS product, a secondary product and nightly data pipelines in one AWS account: an EKS cluster, RDS for MySQL, an OpenSearch domain, S3 and a few EC2 servers. The account had grown for three years and its IAM setup had never been audited.
+Cliwant runs its main SaaS product, a secondary product and nightly data pipelines in one AWS account: an EKS cluster, RDS for MySQL, an OpenSearch domain, S3 and a few EC2 servers. The account had grown for three years, and its IAM setup had never been audited.
 
-In early November 2026 GuardDuty started reporting port probes and SSH brute-force attempts against internet-facing instances. On 6 November a security group rule that opened the cluster nodes to any address was found and removed. I ran a full audit the same afternoon, to have a baseline before changing anything else.
+In early November 2026 GuardDuty started reporting port probes and SSH brute-force attempts against internet-facing instances. On 6 November a security group rule that opened the cluster nodes to any address was found and removed. I ran a full audit the same afternoon. I wanted a baseline before changing anything else.
 
 ## Audit
 
-The audit was read-only: `describe`, `list` and `get` calls on the account, `kubectl get`, `describe` and `logs` on the cluster, and HTTP requests from outside. It ran as two tracks in parallel, account level and cluster level, and the two reports were merged into one prioritized plan. Every action in that plan carries a "what could break" column, filled in before any change was made.
+The audit was read-only. I looked and changed nothing: `describe`, `list` and `get` calls on the account, `kubectl get`, `describe` and `logs` on the cluster, and HTTP requests from outside.
+
+It ran as two tracks in parallel, account level and cluster level, and I merged the two reports into one prioritized plan. Every action in that plan carries a "what could break" column, filled in before any change was made.
 
 | Area | What was inspected |
 |---|---|
@@ -40,7 +42,7 @@ The audit was read-only: `describe`, `list` and `get` calls on the account, `kub
 | Cluster config | ConfigMaps and Secrets scanned for credential-shaped keys |
 | DNS and S3 | Records pointing at addresses the account does not own, public access settings per bucket |
 
-The audit found no sign of an active compromise. It also stated its limit: CloudTrail and GuardDuty had been enabled only days earlier, so nothing could be said about the time before that.
+The audit found no sign of an active compromise. It also had a limit, and the report said so. CloudTrail and GuardDuty had been enabled only days earlier, so nothing could be said about the time before that.
 
 ## Findings
 
@@ -63,17 +65,17 @@ The table lists the findings that were closed in the period covered here.
 
 ### Admin servers off the internet
 
-**Problem.** The build server (Jenkins) and the cluster-management server (Rancher) sat in public subnets with public addresses. GuardDuty reported SSH brute-force attempts against both. In seven days the build server's load balancer answered 22,700 requests with a 4xx and 249 with a 2xx. Almost all of its traffic was scanners.
+**Problem.** The build server (Jenkins) and the cluster-management server (Rancher) sat in public subnets with public addresses. GuardDuty reported SSH brute-force attempts against both. Who was actually visiting them? In seven days the build server's load balancer answered 22,700 requests with a 4xx and 249 with a 2xx. Almost all of its traffic was scanners.
 
-**Constraint.** Both servers had to keep working, so the inbound dependencies were checked first.
+**Constraint.** Both servers had to keep working, so I checked the inbound dependencies first.
 
 - Build server: do webhooks come in from the source host? The job configuration said no. 20 of 21 multibranch projects used periodic scans, and of 1,946 recorded builds 1,878 came from branch indexing, 68 were manual and none came from a webhook. Only outbound access was needed, which a NAT gateway provides.
 - Management server: its cluster agents dial out from EKS over a WebSocket. Nothing dials in. Two things had to reach it afterwards: the agents and the engineers.
 - TLS: the management server renewed its own certificate on the host. Behind a load balancer it would use a managed certificate, and its `--no-cacerts` flag had to stay so the agents would not pin a private CA.
 
-**Change.** Each server was imaged and relaunched in a private subnet of the cluster VPC with no public IP and no SSH. Shell access is Systems Manager Session Manager only, and IMDSv2 is required. One internal load balancer serves both by host name with HTTPS, and redirects HTTP. It accepts connections only from the VPC and the VPN client range. The instances accept connections only from the load balancer. DNS was then pointed at the internal load balancer. The old instances were stopped, kept for a seven-day rollback window, then terminated.
+**Change.** I imaged each server and relaunched it in a private subnet of the cluster VPC with no public IP and no SSH. Shell access is Systems Manager Session Manager only, and IMDSv2 is required. One internal load balancer serves both by host name with HTTPS, and redirects HTTP. It accepts connections only from the VPC and the VPN client range. The instances accept connections only from the load balancer. I then pointed DNS at the internal load balancer. I stopped the old instances, kept them for a seven-day rollback window, then terminated them.
 
-**Verified.** Before the DNS change, a temporary pod inside the cluster requested both sites through each load balancer node with `curl --resolve` and checked status and certificate. After it, the agent logs showed a reconnect, the targets were healthy and the old host saw no further connections. The management server cutover took four minutes from DNS change to stopping the old host. The new build server was kept stopped until its own cutover, because two live copies would have built the same commits twice.
+**Verified.** Before the DNS change, a temporary pod inside the cluster requested both sites through each load balancer node with `curl --resolve` and checked status and certificate. After it, the agent logs showed a reconnect, the targets were healthy and the old host saw no further connections. The management server cutover took four minutes from DNS change to stopping the old host. I kept the new build server stopped until its own cutover, because two live copies would have built the same commits twice.
 
 <figure class="diagram">
   <div class="diagram__scroll">
@@ -86,21 +88,21 @@ The table lists the findings that were closed in the period covered here.
 
 **Problem.** Five of eight nodes had public IPs, and the Kubernetes API endpoint answered any address.
 
-**Constraint.** Pods with zonal EBS volumes had to land in the same zone. The API has a PodDisruptionBudget. Two S3 bucket policies allowed the old node addresses.
+**Constraint.** This could not be a simple move. Pods with zonal EBS volumes had to land in the same zone. The API has a PodDisruptionBudget. Two S3 bucket policies allowed the old node addresses.
 
-**Change.** New managed nodegroups were created in private subnets only, the old nodes were cordoned and drained zone by zone, and the old groups were deleted. The bucket policies were reduced to the NAT gateway address. On 18 November private endpoint access was turned on and public access was cut to a short allowlist. The cluster security group accepts the VPN client range on 443.
+**Change.** I created new managed nodegroups in private subnets only, cordoned and drained the old nodes zone by zone, and deleted the old groups. I reduced the bucket policies to the NAT gateway address. On 18 November I turned on private endpoint access and cut public access to a short allowlist. The cluster security group accepts the VPN client range on 443.
 
 **Verified.** No node has an external IP. API probes during the drains returned no errors. `kubectl` works over the VPN through the private endpoint.
 
 ### Privileged access
 
-**Problem.** The shared admin key could not be retired until every place that used it was known.
+**Problem.** I could not retire the shared admin key until I knew every place that used it. Turn it off too early, and something I had not found would stop working.
 
-**The hunt.** The cluster was scanned first: 127 ConfigMaps, 51 Secrets, 863 pods and 2,060 workload objects, plus workflow templates. No hits. Then seven days of CloudTrail were grouped by source address and user agent. That left three consumers: the management server, one Mac's default CLI profile and one Windows workstation, plus the `kubectl` tokens minted from them.
+**The hunt.** I scanned the cluster first: 127 ConfigMaps, 51 Secrets, 863 pods and 2,060 workload objects, plus workflow templates. No hits. Then I grouped seven days of CloudTrail by source address and user agent. That left three consumers: the management server, one Mac's default CLI profile and one Windows workstation, plus the `kubectl` tokens minted from them.
 
-**Change.** The management server got its own narrowly scoped key, and CloudTrail confirmed the switch. Its instance role went from `AdministratorAccess` to Systems Manager only. The Mac moved to a personal IAM user. Then the shared keys were set inactive, with a 24-hour rollback window, and the shared user was removed. Four legacy roles with `AdministratorAccess` were deleted after checking for attached instance profiles in 17 regions, CloudFormation ownership and EKS access entries.
+**Change.** The management server got its own narrowly scoped key, and CloudTrail confirmed the switch. Its instance role went from `AdministratorAccess` to Systems Manager only. The Mac moved to a personal IAM user. Then I set the shared keys inactive, with a 24-hour rollback window, and removed the shared user. I deleted four legacy roles with `AdministratorAccess` after checking for attached instance profiles in 17 regions, CloudFormation ownership and EKS access entries.
 
-The replacement model, as implemented:
+The idea behind the replacement is simple. Nobody holds admin rights all the time. People pick them up for a limited time, and only with MFA. The model, as implemented:
 
 - IAM users for people carry no admin or PowerUser policy. One group lets its members call `sts:AssumeRole` on the roles and manage only their own password, keys and MFA device.
 - The working role has `PowerUserAccess` plus one custom policy: `iam:PassRole` only when `iam:PassedToService` is EC2, EKS, Lambda or CloudFormation, and IAM read and simulate. Its trust policy names the individual users and requires `aws:MultiFactorAuthPresent = true`. Sessions last up to 12 hours. An EKS access entry maps the role to cluster admin, so `kubectl` follows the same path.
@@ -122,7 +124,11 @@ On a laptop the default CLI profile assumes the working role from the personal k
 
 **Problem.** One service key carried full S3 and SQS access and was referenced by 28 workload configurations.
 
-**Method.** Usage was established from three sources: code per service, IAM Access Advisor, and nine days of CloudTrail S3 data events. The key had used four S3 actions on three buckets, and the queues had carried no messages in 14 days. A scoped policy was written for 21 buckets and 4 queues with no wildcard resources, checked with Access Analyzer `validate-policy` and with allow and deny cases in the policy simulator. It was attached beside the broad policies, which changes nothing in effect, and the trail was widened to log reads on every bucket for a week. An aggregation script lists any call outside the scoped set. The broad policies are detached only after that list comes back empty, S3 first and SQS a day later. Rollback is re-attaching.
+**Method.** What did the key really need? I established its usage from three sources: code per service, IAM Access Advisor, and nine days of CloudTrail S3 data events. The key had used four S3 actions on three buckets, and the queues had carried no messages in 14 days.
+
+I wrote a scoped policy for 21 buckets and 4 queues with no wildcard resources, and checked it with Access Analyzer `validate-policy` and with allow and deny cases in the policy simulator.
+
+I did not swap the policies in one step. I attached the scoped policy beside the broad policies, which changes nothing in effect, and widened the trail to log reads on every bucket for a week. An aggregation script lists any call outside the scoped set. The broad policies are detached only after that list comes back empty, S3 first and SQS a day later. Rollback is re-attaching.
 
 Completed in this period: the usage inventory, the validated policy, the side-by-side attachment and the observation logging.
 
@@ -137,11 +143,17 @@ Completed in this period: the usage inventory, the validated policy, the side-by
 
 **Problem.** Everyone connected with the same client certificate, so the VPN could not tell people apart or remove one person.
 
-**Decision path.** AWS Client VPN accepts certificates, Active Directory or SAML. Two SAML options were ruled out first. The company's existing workspace identity provider rejects the non-HTTPS loopback callback that the AWS VPN client requires, and the check is enforced on the server side. IAM Identity Center was not usable because the account belongs to a billing partner's AWS organization, where only an account-level instance is available, and that type cannot host a custom SAML application. Managed Active Directory would have added a fixed monthly cost for seven users. I chose a self-hosted Keycloak on the existing cluster.
+**Decision path.** AWS Client VPN accepts certificates, Active Directory or SAML. I ruled out two SAML options first.
 
-**Change.** Keycloak runs as a Deployment with PostgreSQL on an encrypted volume, behind the existing public load balancer. Its admin console is limited by source address. Self-registration is off and brute-force protection is on. A new Client VPN endpoint uses it through an IAM SAML provider. The authorization rule admits one group, the tunnel is split so only the VPC range is routed, sessions end after 12 hours and connections are logged. Seven personal accounts replaced the shared profile. The old endpoint was deleted, which is what invalidated the shared certificate. A new CA was created and its key stored in Secrets Manager.
+The company's existing workspace identity provider rejects the non-HTTPS loopback callback that the AWS VPN client requires, and the check is enforced on the server side. IAM Identity Center was not usable either. The account belongs to a billing partner's AWS organization, where only an account-level instance is available, and that type cannot host a custom SAML application. Managed Active Directory would have added a fixed monthly cost for seven users.
 
-**Verified.** The sign-on was tested end to end with a headless harness that drives the OpenVPN management interface through the SAML exchange, then with real logins.
+I chose a self-hosted Keycloak on the existing cluster.
+
+**Change.** Keycloak runs as a Deployment with PostgreSQL on an encrypted volume, behind the existing public load balancer. Its admin console is limited by source address. Self-registration is off and brute-force protection is on. A new Client VPN endpoint uses it through an IAM SAML provider. The authorization rule admits one group, the tunnel is split so only the VPC range is routed, sessions end after 12 hours and connections are logged.
+
+Seven personal accounts replaced the shared profile. I deleted the old endpoint, which is what invalidated the shared certificate. I created a new CA and stored its key in Secrets Manager.
+
+**Verified.** I tested the sign-on end to end with a headless harness that drives the OpenVPN management interface through the SAML exchange, then with real logins.
 
 <figure class="diagram">
   <div class="diagram__scroll">
@@ -152,18 +164,24 @@ Completed in this period: the usage inventory, the validated policy, the side-by
 
 ### Third-party access review
 
-On 3 December a supplier with access to the account reported a breach on its side. I reviewed that supplier's path into the account the same day and again after a second notice. The path is one cross-account role: read-only, with explicit denies on S3 object reads, DynamoDB data and ECR pulls, and one-hour sessions. No access key had ever been issued to the supplier. About 400,000 CloudTrail events across 17 regions were checked for the incident window. The supplier role had not been assumed inside it, and every key creation, function change and secret read in the window belonged to a known engineer on an MFA session.
+On 3 December a supplier with access to the account reported a breach on its side. I reviewed that supplier's path into the account the same day, and again after a second notice.
+
+The path is one cross-account role: read-only, with explicit denies on S3 object reads, DynamoDB data and ECR pulls, and one-hour sessions. No access key had ever been issued to the supplier.
+
+I checked about 400,000 CloudTrail events across 17 regions for the incident window. The supplier role had not been assumed inside it, and every key creation, function change and secret read in the window belonged to a known engineer on an MFA session.
 
 ### Logging and retention
 
-The account has one multi-region CloudTrail trail with log file validation. Its bucket is private, versioned and TLS-only, moves logs to infrequent access after 30 days and keeps them 400 days. Two extra trails that belonged to a retired stack were removed. Retention was reviewed on 27 November and kept at 400 days.
+The account has one multi-region CloudTrail trail with log file validation. Its bucket is private, versioned and TLS-only, moves logs to infrequent access after 30 days and keeps them 400 days. I removed two extra trails that belonged to a retired stack. I reviewed retention on 27 November and kept it at 400 days.
 
 ## Problems and fixes
 
-- **A dead node address in application config.** After one nodegroup was replaced, API p90 latency rose to about 12 seconds for 15 hours. Seventeen ConfigMaps pointed the log forwarder at the private IP of a node that no longer existed, and the logger blocked on every request. The fix was a ClusterIP Service with a stable DNS name and a restart. The rule since then: search cluster config for node addresses before replacing nodes.
-- **A shared node role stripped by tooling.** Deleting an old nodegroup with `eksctl` made CloudFormation detach the managed policies of a role two other nodegroups shared. Image pulls failed for about five minutes until the policies were re-attached. Stacks that own a shared role are now only removed with the role retained.
+Not all of this went smoothly. These are the things that broke, and what I changed afterwards.
+
+- **A dead node address in application config.** After one nodegroup was replaced, API p90 latency rose to about 12 seconds for 15 hours. Seventeen ConfigMaps pointed the log forwarder at the private IP of a node that no longer existed, and the logger blocked on every request. The fix was a ClusterIP Service with a stable DNS name and a restart. My rule since then: search cluster config for node addresses before replacing nodes.
+- **A shared node role stripped by tooling.** Deleting an old nodegroup with `eksctl` made CloudFormation detach the managed policies of a role two other nodegroups shared. Image pulls failed for about five minutes until the policies were re-attached. I now remove stacks that own a shared role only with the role retained.
 - **SAML response rejected.** The first VPN login failed with "credentials received were incorrect". Keycloak's default `role_list` client scope added several role attributes that AWS does not accept. Removing that scope fixed it. AWS had also refused the identity provider metadata until `WantAuthnRequestsSigned` was set to false.
-- **A permission change that surprised its owner.** Removing the admin policy from a user left that user's console almost empty, and the policy was put back by hand. The rollout was redone in two phases: first add the roles, trust and group, then remove user policies only after each person had confirmed the role path.
+- **A permission change that surprised its owner.** Removing the admin policy from a user left that user's console almost empty, and the policy was put back by hand. I redid the rollout in two phases: first add the roles, trust and group, then remove user policies only after each person had confirmed the role path.
 - **Locked out by an allowlist.** The cluster endpoint allowlist held one laptop address. The address changed and `kubectl` stopped. The default path became VPN plus the private endpoint.
 - **Identity provider blip during a drain.** Evicting the Keycloak pod gave about 30 seconds of errors on the sign-in page. It is now moved with a cordon and a surge rollout, and has a `preStop` delay.
 
@@ -181,6 +199,8 @@ The account has one multi-region CloudTrail trail with log file validation. Its 
 | Shell access to admin servers | SSH from any address | Session Manager only |
 
 ## What stays open by design
+
+Not everything was closed, and that is on purpose. Each of these stays open for a reason.
 
 - The customer-facing load balancer, which also serves the identity provider's sign-in page. VPN sign-in has to be reachable before the VPN is up.
 - Outbound traffic through one NAT gateway.

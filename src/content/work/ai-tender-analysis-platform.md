@@ -21,11 +21,11 @@ draft: false
 
 ## Problem
 
-The Korean arm of a global life-sciences company bids on public tenders. Each bid involves the same chain of work: find the relevant tenders, read the product specifications out of the tender documents, match those specifications to products in the company's catalog, and work out price and margin.
+The Korean arm of a global life-sciences company bids on public tenders. Every bid goes through the same chain of work. Someone has to find the relevant tenders, read the product specifications out of the tender documents, match those specifications to products in the company's catalog, and work out price and margin.
 
 ### Constraints
 
-The platform had to run inside the client's corporate AWS environment and meet its security standards. The client provided the account. Sign-in had to go through the client's single sign-on, and the environment was subject to the client's own cloud security rules, which are enforced by automation and change over time.
+The platform could not live on our own infrastructure. It had to run inside the client's corporate AWS environment and meet its security standards. The client provided the account. Sign-in had to go through the client's single sign-on. The environment was also subject to the client's own cloud security rules, which are enforced by automation and change over time. That last point comes up again further down.
 
 The inputs were awkward too. Tender specifications arrive as attached documents in several formats, and one tender can carry several specification files. The catalog and price data live in the client's ERP and change on their own schedule.
 
@@ -44,9 +44,9 @@ I led development of an AI tender analysis platform that covers that chain from 
 
 **Collection.** Scheduled batch jobs pull tender notices, bid results and procurement plans from the public procurement system and store the attached documents.
 
-**Enrichment.** An ETL stage moves collected records into the main database and uses an LLM to fill in the structured fields that the source data leaves inside the documents.
+**Enrichment.** An ETL stage moves collected records into the main database. Some structured fields are not in the source data and sit inside the documents, so an LLM fills those in.
 
-**Specification workflows.** The matching work runs on a durable workflow engine (Temporal). Each step is an activity with its own timeout and retry policy, so a failed LLM call or a slow document retries that step without restarting the whole analysis. There are three workflows:
+**Specification workflows.** The matching work runs on a durable workflow engine (Temporal). In plain terms, the engine remembers how far a long job has come. Each step is an activity with its own timeout and retry policy, so a failed LLM call or a slow document retries that step without restarting the whole analysis. There are three workflows:
 
 - *Reagents.* Extract the reagent line items from the specification, match each one to the client's own catalog, and for items that do not match, look them up in a table of competitor products with known in-house equivalents.
 - *Equipment.* Split the specification by item number, extract the technical specification for each item, and compare it to the specifications of the client's own equipment. A separate workflow extracts specifications from the client's own product documents and reuses the same extraction activity, so both sides of the comparison are produced the same way.
@@ -59,7 +59,7 @@ I led development of an AI tender analysis platform that covers that chain from 
   <figcaption>Screen design for the equipment specification analysis: candidate products per requirement with a match rate. Sample data from the design file. The tender title, one product row and the product description column are masked. Open the image for full size.</figcaption>
 </figure>
 
-**ERP sync.** Product, cost and list-price tables are refreshed from the client's ERP data by an automated job.
+**ERP sync.** An automated job refreshes the product, cost and list-price tables from the client's ERP data.
 
 **Application.** An API and a web app give users tender search, specification analysis, bid scenarios, cost sheets and a dashboard. Sign-in goes through SAML single sign-on with the client's identity provider.
 
@@ -70,11 +70,11 @@ I led development of an AI tender analysis platform that covers that chain from 
   <figcaption>Screen design for bid scenarios with an approval step. Sample data from the design file. The tender title and the row labels are masked. Open the image for full size.</figcaption>
 </figure>
 
-**Releases.** There are separate UAT and production environments, each with its own registry. Every build is pushed under a version tag as well as a moving tag, so rolling back is a matter of pointing the moving tag at the previous version.
+**Releases.** There are separate UAT and production environments, each with its own registry. Every build is pushed under a version tag as well as a moving tag. Why two tags? Because rolling back is then only a matter of pointing the moving tag at the previous version.
 
 ## Process
 
-The project ran in sprints against a 26-week plan. Each sprint opened with a requirements meeting with the client for one group of screens, followed by screen design and review. A weekly status report tracked planned against actual progress for each phase and listed open issues with a due date and a status.
+The project ran in sprints against a 26-week plan. Each sprint opened with a requirements meeting with the client for one group of screens, and screen design and review followed. A weekly status report tracked planned against actual progress for each phase. It also listed the open issues, each with a due date and a status.
 
 ### Timeline
 
@@ -98,15 +98,21 @@ The project ran in sprints against a 26-week plan. Each sprint opened with a req
 
 ### Catalog matching was several problems
 
-Matching a tender to the catalog did not come out as one algorithm. Reagents ended up with their own analysis and with matching on product name. Equipment ended up with specification extraction and an LLM comparison of specifications. Neither covers a tender that names another vendor's product, so we also built a mapping from competitor products to in-house equivalents and a separate mapping of substitutes, each with its own data set to analyze first.
+I started out thinking of catalog matching as one algorithm. It did not come out that way.
+
+Reagents ended up with their own analysis and with matching on product name. Equipment ended up with specification extraction and an LLM comparison of specifications. And what about a tender that names another vendor's product? Neither approach covers that. So we also built a mapping from competitor products to in-house equivalents and a separate mapping of substitutes, each with its own data set to analyze first.
 
 This took most of the build phase. The weekly reports show the matching algorithms as open work items from January through April, sprint after sprint, while the screens that depend on them were designed in parallel.
 
 ### The dashboard grew past the plan
 
-Dashboard requirements came in during the last sprint and were larger than planned. In April we agreed with the client that the core system did not depend on the dashboard, and that it would ship as a patch within three weeks of go-live.
+Dashboard requirements came in during the last sprint, and they were larger than planned. In April we agreed with the client that the core system did not depend on the dashboard, and that it would ship as a patch within three weeks of go-live.
 
-Two things moved that date. First, issues from acceptance testing took priority, and the date moved to 30 June. Second, the dashboard computes statistics over a large body of tender and contract data on request, with many filters, and it needed tight query optimization to be usable. That was more work than estimated. We split it into two releases: the tender tab on 30 June and the project tab on 7 July. On the code side, the dashboard queries share one filter function, so a filter does not mean one thing on one chart and another thing on the next.
+That date did not hold. Two things moved it.
+
+First, issues from acceptance testing took priority, and the date moved to 30 June. Second, the dashboard was more work than estimated. It computes statistics over a large body of tender and contract data on request, with many filters, and it needed tight query optimization to be usable. We split it into two releases: the tender tab on 30 June and the project tab on 7 July.
+
+On the code side, the dashboard queries share one filter function, so a filter does not mean one thing on one chart and another thing on the next.
 
 <figure class="diagram">
   <div class="diagram__scroll">
@@ -119,33 +125,41 @@ The cost was a dashboard that arrived five weeks after go-live. Go-live itself d
 
 ### More acceptance requests than time before go-live
 
-User acceptance testing produced 22 requests. We sorted them with the client: 12 could be fixed before go-live and were, and 10 were scheduled as patches. After go-live the patch list stood at 14 items. Requests that were enhancements were rated by priority, and the ones rated high were scheduled first after go-live.
+User acceptance testing produced 22 requests. There was not enough time before go-live to do them all, so we sorted them with the client. 12 could be fixed before go-live and were, and 10 were scheduled as patches. After go-live the patch list stood at 14 items. Requests that were enhancements were rated by priority, and the ones rated high were scheduled first after go-live.
 
-A vulnerability scan of the new infrastructure ran in the same weeks, and its findings were patched alongside the acceptance fixes.
+A vulnerability scan of the new infrastructure ran in the same weeks. Its findings were patched alongside the acceptance fixes.
 
 ### A collection outage left duplicates behind
 
-More than a year into operation, a failure on the public procurement API side stopped the scheduled collection for two days. We backfilled the missing days with a separate one-off service while the regular jobs were parked.
+More than a year into operation, a failure on the public procurement API side stopped the scheduled collection for two days. We parked the regular jobs and backfilled the missing days with a separate one-off service.
 
-The backfill itself worked. The damage came from run order. The load step ran twice, once by hand and once on schedule, without the enrichment step between the two runs, and one day's attachment records were loaded twice: 5,923 duplicate rows, and 1,895 documents whose text was duplicated in the search index. The parked jobs were also not released on time, which left a second gap of two days to recollect.
+The backfill itself worked. The damage came from run order.
 
-The fix was a second backfill in the right order, and a delete script for the duplicates, prepared together with its rollback and held for approval before running. What it cost was several days in which recent tenders were incomplete.
+The load step ran twice, once by hand and once on schedule, and the enrichment step did not run between the two. One day's attachment records were loaded twice: 5,923 duplicate rows, and 1,895 documents whose text was duplicated in the search index. The parked jobs were also not released on time, which left a second gap of two days to recollect.
+
+The fix was a second backfill, this time in the right order, and a delete script for the duplicates. The script was prepared together with its rollback and held for approval before running. What did it cost? Several days in which recent tenders were incomplete.
 
 ### Security rules that move
 
-The client's security automation later began enforcing the newer version of the EC2 instance metadata service, with a deadline after which it would change resources on its own. Most of our services ran in containers and got their AWS credentials from the instance role, and a test showed that with the default network hop limit, a container could not complete the token request. Enforcing the rule as it stood would have broken document downloads and uploads. I raised the hop limit first, verified credentials from inside running containers, and only then enforced the new setting, with no downtime.
+This is the constraint I mentioned at the top. The client's security automation later began enforcing the newer version of the EC2 instance metadata service, the service a server asks for its own credentials. There was a deadline, and after it the automation would change resources on its own.
+
+Most of our services ran in containers and got their AWS credentials from the instance role. A test showed that with the default network hop limit, a container could not complete the token request. Enforcing the rule as it stood would have broken document downloads and uploads.
+
+So the order mattered. I raised the hop limit first, verified credentials from inside running containers, and only then enforced the new setting, with no downtime.
 
 ### An endpoint without an authentication check
 
-A client security review reported an API endpoint that answered without a signed-in session. We fixed it in a day, but the report pointed at a larger cause: authentication was checked in each endpoint, and nothing rejected a request by default. A check that someone forgot was an open endpoint.
+A client security review reported an API endpoint that answered without a signed-in session. We fixed it in a day. But the report pointed at a larger cause. Authentication was checked in each endpoint, and nothing rejected a request by default. A check that someone forgot was an open endpoint.
 
-We audited the rest of the API ourselves, found six more issues of the same family, and fixed five of them that day across a series of small releases. The fix had a side effect. Password sign-in was the one call that has to work without a session, and it stopped working until we gave it a dedicated endpoint.
+We audited the rest of the API ourselves, found six more issues of the same family, and fixed five of them that day across a series of small releases.
 
-A later review of the single sign-on endpoint raised two findings. One was a false positive: signatures were being validated, but a failed validation redirected to the same page as an unknown user, so the two looked alike from outside. We gave validation failures their own response, turned on strict validation of the sign-on message, and stopped returning stack traces in error responses.
+The fix had a side effect. Password sign-in was the one call that has to work without a session, and it stopped working until we gave it a dedicated endpoint.
+
+A later review of the single sign-on endpoint raised two findings. One was a false positive. Signatures were being validated, but a failed validation redirected to the same page as an unknown user, so the two looked alike from outside. We gave validation failures their own response, turned on strict validation of the sign-on message, and stopped returning stack traces in error responses.
 
 ## Quality checks and acceptance
 
-Unit and integration test scenarios and their results were part of the deliverable set. Acceptance was the client's UAT in a dedicated environment, with each request recorded, classified as a fix or an enhancement, and given a priority. During hypercare, open issues were checked daily.
+Unit and integration test scenarios and their results were part of the deliverable set. Acceptance was the client's UAT in a dedicated environment. Each request was recorded, classified as a fix or an enhancement, and given a priority. During hypercare, open issues were checked daily.
 
 ## Result
 
@@ -164,8 +178,8 @@ Client results:
   <figcaption>The platform being demonstrated to the client's staff.</figcaption>
 </figure>
 
-The platform went live on 2 June 2025 and has stayed in operation since, with the operations work described above. Handover included the requirements, interface, table and program design documents, test scenarios and results, an implementation plan, and operator and user manuals.
+The platform went live on 2 June 2025 and has stayed in operation since, with the operations work I described above. Handover included the requirements, interface, table and program design documents, test scenarios and results, an implementation plan, and operator and user manuals.
 
 ## Notes
 
-A second project for the same client followed: [an AI sales intelligence platform](/work/ai-sales-intelligence-platform/) for three of its sales divisions.
+This was not the last project for this client. A second one followed: [an AI sales intelligence platform](/work/ai-sales-intelligence-platform/) for three of its sales divisions.
