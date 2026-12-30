@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import SideBar from "../components/SideBar.astro";
 import { ViewTransitions } from "astro:transitions";
 
-import { SITE_DESCRIPTION, SITE_LANGUAGE, TRANSITION_API } from "../config";
+import { SITE_DESCRIPTION, SITE_LANGUAGE, TRANSITION_API, GOATCOUNTER_CODE } from "../config";
 import { ui, type Lang } from "../i18n";
 
 const {
@@ -30,6 +30,32 @@ const pageTitle = title ? `${title} | ${siteName}` : siteName;
   <head>
     <BaseHead title={pageTitle} description={description} image={image} ogType={ogType} alternates={alternates} />
     {TRANSITION_API && <ViewTransitions />}
+    {GOATCOUNTER_CODE && (
+      <Fragment>
+        {/* Count each page once: on first load, and again after every in-site navigation. */}
+        <script is:inline>
+          window.goatcounter = { no_onload: true };
+          (function () {
+            function count() {
+              var tries = 0;
+              var timer = setInterval(function () {
+                tries += 1;
+                if (window.goatcounter && window.goatcounter.count) {
+                  clearInterval(timer);
+                  window.goatcounter.count({ path: location.pathname + location.search });
+                } else if (tries > 50) {
+                  clearInterval(timer);
+                }
+              }, 100);
+            }
+            var usesTransitions = !!document.querySelector('meta[name="astro-view-transitions-enabled"]');
+            if (usesTransitions) document.addEventListener('astro:page-load', count);
+            else window.addEventListener('load', count);
+          })();
+        </script>
+        <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+      </Fragment>
+    )}
   </head>
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">

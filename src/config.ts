@@ -23,6 +23,11 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/kyle-jjj/';
 // form service (the form posts email, use_case, worry, lang).
 export const WAITLIST_FORM_ACTION = '';
 
+// Visitor statistics with GoatCounter (cookie-free). Set this to the site code
+// chosen at sign-up: for https://example.goatcounter.com the code is 'example'.
+// While it is empty, no tracking script is added to any page.
+export const GOATCOUNTER_CODE = 'kylejungai';
+
 // false: the file name of a post is its URL (my-post.md -> /writing/my-post/).
 export const GENERATE_SLUG_FROM_TITLE = false;
 export const TRANSITION_API = true;
